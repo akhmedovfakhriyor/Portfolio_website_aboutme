@@ -99,7 +99,7 @@ export function ArtworkLightbox({ artwork, artworks, onClose, onSelect }: Artwor
         }
         transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
         style={{ transformStyle: 'preserve-3d' }}
-        className="relative w-full max-w-5xl max-h-[92vh] sm:max-h-[88vh] bg-stone-900 border border-teal-500/30 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row my-auto"
+        className="relative w-full max-w-5xl max-h-[92vh] sm:max-h-[88vh] bg-slate-900 border border-[var(--gold)]/30 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -147,7 +147,7 @@ export function ArtworkLightbox({ artwork, artworks, onClose, onSelect }: Artwor
                   key={img}
                   onClick={() => setGalleryIndex(idx)}
                   className={`relative w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl overflow-hidden border-2 transition-all cursor-pointer shrink-0 ${
-                    galleryIndex === idx ? 'border-teal-400 scale-105 shadow-lg' : 'border-transparent opacity-60 hover:opacity-100'
+                    galleryIndex === idx ? 'border-[var(--gold)] scale-105 shadow-lg' : 'border-transparent opacity-60 hover:opacity-100'
                   }`}
                 >
                   <img src={img} className="w-full h-full object-cover" alt="Thumbnail" loading="eager" decoding="async" referrerPolicy="no-referrer" />
@@ -158,10 +158,10 @@ export function ArtworkLightbox({ artwork, artworks, onClose, onSelect }: Artwor
         </div>
 
         {/* Right Pane: Artwork Curator Details */}
-        <div className="w-full md:w-2/5 p-4 sm:p-7 md:p-8 bg-stone-900 flex flex-col justify-between text-stone-100 overflow-y-auto flex-1 min-h-0">
+        <div className="w-full md:w-2/5 p-4 sm:p-7 md:p-8 bg-slate-900 flex flex-col justify-between text-stone-100 overflow-y-auto flex-1 min-h-0">
           <div className="space-y-3 sm:space-y-4">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-teal-400/20 text-teal-300 border border-teal-400/40">
+              <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-amber-800/20 text-[var(--gold)] border border-[var(--gold)]/40">
                 {artwork.category}
               </span>
               <span className="text-xs font-mono text-stone-400 flex items-center gap-1">
@@ -170,7 +170,7 @@ export function ArtworkLightbox({ artwork, artworks, onClose, onSelect }: Artwor
               </span>
             </div>
 
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+            <h3 className="work-title text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight">
               {artwork.title}
             </h3>
 
@@ -181,14 +181,14 @@ export function ArtworkLightbox({ artwork, artworks, onClose, onSelect }: Artwor
             {/* Tools Used */}
             <div>
               <h4 className="text-xs font-mono uppercase tracking-wider text-stone-400 font-bold mb-2 flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-teal-400" />
+                <Layers className="w-3.5 h-3.5 text-[var(--gold)]" />
                 <span>Medium & Software</span>
               </h4>
               <div className="flex flex-wrap gap-1.5">
                 {artwork.tools.map((tool) => (
                   <span
                     key={tool}
-                    className="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-mono bg-stone-800 border border-stone-700 text-stone-200"
+                    className="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-mono bg-slate-800 border border-stone-700 text-stone-200"
                   >
                     {tool}
                   </span>
@@ -199,7 +199,7 @@ export function ArtworkLightbox({ artwork, artworks, onClose, onSelect }: Artwor
 
           <div className="pt-4 sm:pt-6 mt-4 sm:mt-6 border-t border-stone-800 flex items-center justify-between text-[11px] sm:text-xs font-mono text-stone-400 shrink-0">
             <span>{PERSONAL_INFO.name} Atelier</span>
-            <span className="text-teal-300 font-semibold">High-Resolution Render</span>
+            <span className="text-[var(--gold)] font-semibold">High-Resolution Render</span>
           </div>
         </div>
       </motion.div>

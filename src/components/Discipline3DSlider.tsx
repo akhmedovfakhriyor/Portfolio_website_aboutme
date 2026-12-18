@@ -47,7 +47,7 @@ const DISCIPLINE_ITEMS: DisciplineItem[] = [
     subtitle: 'Rust & High-Performance Architecture',
     tag: 'Rust / Systems',
     icon: Terminal,
-    color: '#f97316',
+    color: '#edcb89',
     stat: 'Cortex-FS Explorer (0.2ms)',
     hint: 'Sub-millisecond Lock-Free Indexing',
     create3DModel: createTerminalModel,
@@ -59,7 +59,7 @@ const DISCIPLINE_ITEMS: DisciplineItem[] = [
     subtitle: 'Unity 2023, Unity 6 & Unreal',
     tag: 'Unreal / Bevy',
     icon: Gamepad2,
-    color: '#a855f7',
+    color: '#edcb89',
     stat: '4 Playable Engine Titles',
     hint: 'Temporal Heist & Custom Shaders',
     create3DModel: createGamepadModel,
@@ -71,7 +71,7 @@ const DISCIPLINE_ITEMS: DisciplineItem[] = [
     subtitle: 'Hard-Surface Assets & Concept Art',
     tag: 'Blender / ZBrush',
     icon: Palette,
-    color: '#2dd4bf',
+    color: '#edcb89',
     stat: 'Interactive 3D Viewport',
     hint: 'PBR 4K Mecha & Environments',
     create3DModel: createTabletModel,
@@ -83,7 +83,7 @@ const DISCIPLINE_ITEMS: DisciplineItem[] = [
     subtitle: 'Football & Speedcubing',
     tag: 'Athletics / CFOP',
     icon: Activity,
-    color: '#0284c7',
+    color: '#edcb89',
     stat: 'Match Ball & Sub-10s CFOP',
     hint: 'Hex-Panel Match Ball & Speedcube',
     create3DModel: createRunningShoesModel,
@@ -138,6 +138,7 @@ export function Discipline3DSlider({ onNavigate, headerRef }: Discipline3DSlider
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (!containerRef.current?.parentElement?.contains(document.activeElement)) return;
       if (e.key === 'ArrowRight') handleNext();
       if (e.key === 'ArrowLeft') handlePrev();
     };
@@ -511,24 +512,10 @@ export function Discipline3DSlider({ onNavigate, headerRef }: Discipline3DSlider
             transition={{ duration: 0.22, ease: 'easeOut' }}
             className="flex flex-col items-center"
           >
-            <div
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold tracking-wider uppercase mb-1.5 border backdrop-blur-md transition-colors shadow-xs"
-              style={{
-                color: currentItem.color,
-                backgroundColor: `${currentItem.color}15`,
-                borderColor: `${currentItem.color}35`,
-              }}
-            >
-              <span
-                className="w-1.5 h-1.5 rounded-full animate-pulse shrink-0"
-                style={{ backgroundColor: currentItem.color }}
-              />
-              <span>{currentItem.tag}</span>
-            </div>
-
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold theme-text-primary tracking-tight leading-tight">
+            <div className="eyebrow">{currentItem.tag}</div>
+            <h3 className="mt-3">
               {currentItem.title}
-            </h2>
+            </h3>
 
             <p className="text-xs sm:text-sm theme-text-secondary mt-1 font-mono max-w-md">
               {currentItem.role} · {currentItem.subtitle}
@@ -539,7 +526,7 @@ export function Discipline3DSlider({ onNavigate, headerRef }: Discipline3DSlider
 
       {/* Central 3D Stage Viewport (Borderless, Proportionate & Fits Viewport Completely) */}
       <div
-        className={`relative w-full h-[360px] sm:h-[420px] md:h-[460px] flex items-center justify-center overflow-visible ${
+        className={`relative w-full h-[300px] sm:h-[350px] flex items-center justify-center overflow-visible ${
           isHovered ? 'cursor-pointer' : 'cursor-default'
         }`}
         onMouseLeave={() => {
@@ -589,65 +576,12 @@ export function Discipline3DSlider({ onNavigate, headerRef }: Discipline3DSlider
           <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
 
-        {/* Floating Instruction Hint at bottom when not hovered */}
-        <AnimatePresence>
-          {!isHovered && (
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.2 }}
-              className="absolute bottom-2.5 sm:bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 dark:bg-black/50 border border-black/10 dark:border-white/15 backdrop-blur-sm text-stone-700 dark:text-stone-300 text-[11px] font-mono shadow-sm z-20 pointer-events-none transition-colors duration-300"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-orange-500" />
-              <span>Hover model to inspect • Click to enter</span>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* =================================================================== */}
-        {/* HOVER INTERACTION CALL-TO-ACTION                                    */}
-        {/* =================================================================== */}
-        <AnimatePresence>
-          {isHovered && (
-            <motion.div
-              initial={{ opacity: 0, y: 14, scale: 0.94 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.96 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-              onMouseEnter={() => {
-                isOverButtonRef.current = true;
-                setIsHovered(true);
-              }}
-              onMouseLeave={() => {
-                isOverButtonRef.current = false;
-              }}
-              className="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 z-30 pointer-events-auto flex flex-col items-center gap-1.5"
-            >
-              <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-black/60 border border-black/10 dark:border-white/10 text-[9px] font-mono text-stone-700 dark:text-stone-300 backdrop-blur-sm shadow-sm transition-colors duration-300">
-                <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: currentItem.color }} />
-                <span>Click to enter {currentItem.title}</span>
-              </div>
-
-              <button
-                id={`explore-btn-${currentItem.id}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onNavigate(currentItem.id);
-                }}
-                className="px-5 py-2 sm:py-2.5 rounded-full font-bold text-xs font-mono text-white flex items-center gap-2 shadow-xl transition-all hover:scale-105 active:scale-95 cursor-pointer border border-white/20 group"
-                style={{
-                  backgroundColor: currentItem.color,
-                  boxShadow: `0 8px 24px -4px ${currentItem.color}80`,
-                }}
-              >
-                <span>Explore {currentItem.title}</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
+          <button className="stage-link" id={'explore-btn-'+currentItem.id} onClick={e=>{
+          e.stopPropagation();
+          onNavigate(currentItem.id);
+        }}>Explore {currentItem.title} <ArrowRight size={16}/></button>
       </div>
+      <p className="text-center text-sm theme-text-secondary">Designing systems at the nexus of rigor and imagination.</p>
     </div>
   );
 }

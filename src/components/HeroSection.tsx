@@ -1,4 +1,3 @@
-import { NightValley } from './NightValley';
 import { useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Diamond, Github, Linkedin, Send } from 'lucide-react';
 import { ARTWORKS, GAME_PROJECTS, PERSONAL_INFO } from '../data/portfolioData';
@@ -52,7 +51,6 @@ function FeaturedDeck() {
 export function HeroSection({onNavigate}: {onNavigate: (id: SectionId) => void}) {
   const {socials, bio, titles, location} = PERSONAL_INFO;
   return <section id="hero">
-    <NightValley/>
     <div className="wrap intro">
       <div className="intro-copy">
         <div className="eyebrow"><span className="spark">✦</span>{titles[0]} &nbsp;/&nbsp; C# & Unity</div>

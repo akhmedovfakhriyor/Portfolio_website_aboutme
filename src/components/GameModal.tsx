@@ -91,7 +91,7 @@ export function GameModal({ game, onClose }: GameModalProps) {
           }
           transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
           style={{ transformStyle: 'preserve-3d' }}
-          className="relative w-full max-w-4xl h-full max-h-[calc(100vh-6rem)] flex flex-col bg-slate-900 border border-purple-500/30 rounded-3xl text-slate-100 shadow-2xl overflow-hidden"
+          className="relative w-full max-w-4xl h-full max-h-[calc(100vh-6rem)] flex flex-col bg-slate-900 border border-[var(--gold)]/30 rounded-3xl text-slate-100 shadow-2xl overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Full Modal Blurred Main Image Background */}
@@ -122,7 +122,7 @@ export function GameModal({ game, onClose }: GameModalProps) {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 relative z-10">
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-purple-500/30 text-purple-300 border border-purple-500/40">
+                  <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-amber-800/30 text-[var(--gold)] border border-[var(--gold)]/40">
                     {game.engine}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-md text-xs font-mono text-slate-300 bg-black/50 border border-white/10">
@@ -130,7 +130,7 @@ export function GameModal({ game, onClose }: GameModalProps) {
                   </span>
                   <span className="text-xs font-mono text-slate-400">{game.year}</span>
                 </div>
-                <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                <h3 className="work-title text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
                   {game.title}
                 </h3>
               </div>
@@ -152,7 +152,7 @@ export function GameModal({ game, onClose }: GameModalProps) {
                     href={game.demoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-purple-600/30 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--gold)] text-slate-950 font-bold text-sm shadow-lg shadow-amber-600/30 transition-all hover:scale-105 active:scale-95 cursor-pointer"
                   >
                     <ExternalLink className="w-4 h-4 fill-white" />
                     <span>{game.demoUrl.includes('itch.io') ? 'Play on Itch.io' : 'View Project'}</span>
@@ -168,7 +168,7 @@ export function GameModal({ game, onClose }: GameModalProps) {
             onClick={() => setActiveTab('overview')}
             className={`py-3.5 border-b-2 transition-all cursor-pointer ${
               activeTab === 'overview'
-                ? 'border-purple-500 text-purple-400'
+                ? 'border-[var(--gold)] text-[var(--gold)]'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -178,7 +178,7 @@ export function GameModal({ game, onClose }: GameModalProps) {
             onClick={() => setActiveTab('process')}
             className={`py-3.5 border-b-2 transition-all cursor-pointer ${
               activeTab === 'process'
-                ? 'border-purple-500 text-purple-400'
+                ? 'border-[var(--gold)] text-[var(--gold)]'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -188,7 +188,7 @@ export function GameModal({ game, onClose }: GameModalProps) {
             onClick={() => setActiveTab('gallery')}
             className={`py-3.5 border-b-2 flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'gallery'
-                ? 'border-purple-500 text-purple-400'
+                ? 'border-[var(--gold)] text-[var(--gold)]'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -203,7 +203,7 @@ export function GameModal({ game, onClose }: GameModalProps) {
           <div className={`space-y-6 ${activeTab === 'overview' ? 'block' : 'hidden'}`}>
             {/* Featured Video Player */}
             {game.previewVideo && (
-              <div className="rounded-2xl overflow-hidden border border-purple-500/30 bg-black/60 shadow-lg">
+              <div className="rounded-2xl overflow-hidden border border-[var(--gold)]/30 bg-black/60 shadow-lg">
                 <video
                   src={game.previewVideo}
                   controls
@@ -214,7 +214,7 @@ export function GameModal({ game, onClose }: GameModalProps) {
                   preload="auto"
                   className="w-full max-h-80 object-contain mx-auto"
                 />
-                <div className="px-4 py-2 bg-slate-950/80 border-t border-white/10 text-[11px] font-mono text-purple-300 flex items-center justify-between">
+                <div className="px-4 py-2 bg-slate-950/80 border-t border-white/10 text-[11px] font-mono text-[var(--gold)] flex items-center justify-between">
                   <span>Active Gameplay Footage</span>
                   <span className="text-slate-400">Recorded Gameplay Clip</span>
                 </div>
@@ -229,7 +229,7 @@ export function GameModal({ game, onClose }: GameModalProps) {
 
             <div>
               <h4 className="text-base font-bold text-white mb-3 flex items-center gap-2">
-                <Shield className="w-4 h-4 text-purple-400" />
+                <Shield className="w-4 h-4 text-[var(--gold)]" />
                 <span>Technical & Engine Milestones</span>
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -249,7 +249,7 @@ export function GameModal({ game, onClose }: GameModalProps) {
               {game.genre.map((g) => (
                 <span
                   key={g}
-                  className="px-3 py-1 rounded-full text-xs font-mono bg-purple-950/70 border border-purple-800 text-purple-300"
+                  className="px-3 py-1 rounded-full text-xs font-mono bg-amber-800/70 border border-[var(--gold)] text-[var(--gold)]"
                 >
                   #{g}
                 </span>
@@ -267,7 +267,7 @@ export function GameModal({ game, onClose }: GameModalProps) {
                     key={i}
                     className="p-4 rounded-xl bg-slate-800/60 border border-slate-700/60 flex gap-3"
                   >
-                    <Sparkles className="w-5 h-5 text-purple-400 shrink-0 mt-0.5" />
+                    <Sparkles className="w-5 h-5 text-[var(--gold)] shrink-0 mt-0.5" />
                     <p className="text-sm text-slate-300 leading-relaxed">{challenge}</p>
                   </div>
                 ))}
@@ -279,14 +279,14 @@ export function GameModal({ game, onClose }: GameModalProps) {
           <div className={activeTab === 'gallery' ? 'block' : 'hidden'}>
             <div className="columns-1 sm:columns-2 gap-4 space-y-4 pb-4">
               {game.previewVideo && (
-                <div className="relative rounded-xl overflow-hidden bg-slate-800 border border-purple-500/40 break-inside-avoid shadow-sm">
+                <div className="relative rounded-xl overflow-hidden bg-slate-800 border border-[var(--gold)]/40 break-inside-avoid shadow-sm">
                   <video
                     src={game.previewVideo}
                     controls
                     preload="auto"
                     className="w-full h-auto object-cover"
                   />
-                  <div className="p-2.5 bg-slate-900/90 text-xs font-mono text-purple-300 border-t border-white/5">
+                  <div className="p-2.5 bg-slate-900/90 text-xs font-mono text-[var(--gold)] border-t border-white/5">
                     Gameplay Clip
                   </div>
                 </div>
@@ -297,7 +297,7 @@ export function GameModal({ game, onClose }: GameModalProps) {
                   onClick={() => setExpandedImage(shot)}
                   className="group cursor-pointer break-inside-avoid"
                 >
-                  <div className="relative rounded-xl overflow-hidden bg-slate-800 border border-slate-700/50 shadow-sm transition-all duration-300 group-hover:shadow-purple-500/20 group-hover:-translate-y-1 aspect-video">
+                  <div className="relative rounded-xl overflow-hidden bg-slate-800 border border-slate-700/50 shadow-sm transition-all duration-300 group-hover:shadow-amber-500/20 group-hover:-translate-y-1 aspect-video">
                     <SmartImage
                       src={shot}
                       alt={`Gallery Image ${idx + 1}`}

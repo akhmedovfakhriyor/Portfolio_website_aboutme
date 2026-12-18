@@ -1,3 +1,5 @@
+import { Discipline3DSlider } from './Discipline3DSlider';
+import { SectionId } from '../types';
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
@@ -7,7 +9,7 @@ const channels = [
   { id:'telegram', label:'Telegram', value:PERSONAL_INFO.telegramHandle, href:PERSONAL_INFO.telegram }
 ];
 
-export function ContactSection({onOpenResume}: {onOpenResume: () => void}) {
+export function ContactSection({onNavigate, onOpenResume}: {onNavigate: (id: SectionId) => void; onOpenResume: () => void}) {
   const [copied, setCopied] = useState('');
   async function copy(value: string) {
     try {
@@ -20,17 +22,15 @@ export function ContactSection({onOpenResume}: {onOpenResume: () => void}) {
   }
 
   return <section id="contact">
-    <div className="wrap grid lg:grid-cols-2 gap-12">
+    <div className="wrap split">
       <div>
-        <div className="eyebrow">Contact</div>
-        <h2 className="theme-text-primary my-5">Get in touch</h2>
+        <div className="eyebrow">✦ &nbsp; Contact</div>
+        <h2 className="my-5">Get in <em>touch</em></h2>
         <p className="theme-text-secondary max-w-md leading-7">
           I’m open to junior game development roles, remote contracts and full-time opportunities worldwide.
           Feel free to reach out about systems engineering, game development or 3D art direction.
         </p>
         <p className="mt-6 text-sm theme-text-muted">{PERSONAL_INFO.location}</p>
-      </div>
-      <div>
         {channels.map(({id,label,value,href}) => <div className="channel" key={id}>
           <a href={href}><small>{label}</small>{value} <ArrowUpRight size={16}/></a>
           <button id={'copy-'+id+'-btn'} onClick={() => copy(value)} aria-label={'Copy '+label}>
@@ -42,6 +42,7 @@ export function ContactSection({onOpenResume}: {onOpenResume: () => void}) {
           <ArrowUpRight/>
         </button>
       </div>
+      <Discipline3DSlider onNavigate={onNavigate}/>
     </div>
   </section>
 }

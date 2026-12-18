@@ -1,0 +1,137 @@
+/* Shared typography and controls */
+:root {--display:"Bodoni Moda Variable",Georgia,serif;--frame:#e5c99291;--ink:#091327}
+::selection {background:#edcb8940;color:#ffebc3}
+#hero {display:grid;min-height:100svh;align-items:center}
+main h2 {font:500 clamp(44px,5vw,74px)/1.12 var(--display);letter-spacing:-.055em}
+main h2 em {font-weight:400;color:var(--gold)}
+main h3,.work-title {font:500 clamp(26px,2.6vw,39px)/1.18 var(--display);letter-spacing:-.035em}
+.section-head {display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:38px}
+.section-head .eyebrow,.section-head .collection-count {margin-bottom:14px;font:11px/1.5 monospace;text-transform:uppercase;letter-spacing:.13em}
+.filters {display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filters button,.stage-link,.back-top {display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:40px;padding:0 16px;min-height:39px;color:#e2e5ef;background:#08102280;font-size:13px;font-weight:600;transition:.2s}
+.filters button:hover,.stage-link:hover,.back-top:hover {color:var(--gold);border-color:var(--gold)}
+.filters [aria-pressed=true],.filters [aria-pressed=true]:hover {background:var(--gold);color:var(--ink)}
+.back-top {background:var(--ink);width:45px;height:45px;padding:0;color:var(--gold)}
+.stage-link {position:absolute;bottom:14px;background:var(--ink);color:var(--gold)}
+.split {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,6vw,90px)}
+.split > * {min-width:0}
+main > section:not(#hero) > .wrap {position:relative}
+main > section:not(#hero) > .wrap::before {
+  content:'✦';display:block;text-align:center;color:var(--gold);font-size:18px;
+  background:linear-gradient(90deg,transparent,var(--frame) 46%,transparent 47% 53%,var(--frame) 54%,transparent) center/100% 1px no-repeat;
+  margin:0 auto clamp(24px,4vh,58px);width:min(100%,560px)
+}
+#contact > .wrap::before {grid-column:1/-1;margin-bottom:0}
+
+.game-shelf,.art-shelf {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,30px)}
+.art-shelf {grid-template-columns:repeat(4,minmax(0,1fr))}
+.art-shelf.list {grid-template-columns:1fr}
+.specimen {width:100%;min-width:0;display:block;text-align:left;perspective:1300px;aspect-ratio:.69;position:relative;isolation:isolate}
+.specimen.game {aspect-ratio:1.37}
+.card-rotor,.card-front,.card-back,.card-front::before,.card-front::after,.card-back::after {
+  position:absolute;inset:0;border-radius:16px;display:block
+}
+.card-rotor {transform-style:preserve-3d;transition:transform .46s cubic-bezier(.2,.65,.32,1)}
+.card-front,.card-back {backface-visibility:hidden;border:1px solid var(--frame);background:var(--ink);overflow:hidden;box-shadow:0 14px 32px #01061466}
+.card-front img,.card-front video {position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;border-radius:11px}
+.card-front::before {content:'';inset:6px;z-index:1;border-radius:11px;background:linear-gradient(0deg,#040a17 3%,#040b19de 18%,transparent 63%,transparent 72%,#050d21bd)}
+.game .card-front::before {background:linear-gradient(0deg,#040a17 3%,#040a17e8 26%,transparent 67%,transparent 77%,#050d21b8)}
+.card-front::after,.card-back::after {content:'';inset:12px;border:1px solid #ffe6ac99;border-radius:7px;z-index:2;pointer-events:none}
+.card-ribbon,.card-copy {position:absolute;left:25px;right:25px;z-index:3}
+.card-ribbon,.card-meta,.card-back small,.journal small {font:11px/1.45 monospace;letter-spacing:.09em;text-transform:uppercase;color:#ffe6ad}
+.card-ribbon {display:flex;align-items:center;gap:10px;top:24px;text-shadow:0 1px 4px #000}
+.rarity {display:flex;align-items:center;gap:6px;margin-left:auto}
+.epic svg {color:#ceacff}
+.diamond svg {color:#9be4f6}
+.silver svg {color:#e5e8f1}
+.prismatic svg {color:#f2afce;filter:drop-shadow(2px 1px #a4ece6)}
+.card-copy {bottom:28px;display:block;text-shadow:0 2px 7px #0008}
+.card-copy strong {display:block;font:500 clamp(22px,1.95vw,31px)/1.12 var(--display);letter-spacing:-.03em;margin:6px 20px 0 0}
+.game .card-copy strong {font-size:clamp(26px,2.4vw,37px)}
+.card-copy svg {position:absolute;right:0;bottom:3px;color:var(--gold)}
+.card-summary {display:none;font-size:14px;color:#d4dbea;line-height:1.55;margin:10px 26px 0 0}
+.game .card-summary,.list .card-summary {display:block}
+.card-back {transform:rotateY(180deg);display:grid;place-content:center;text-align:center;gap:12px;color:var(--gold);font:italic 54px var(--display);background:radial-gradient(ellipse,#354361,#0a1328 73%)}
+.card-back span {font-size:20px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .specimen:hover .card-rotor {transform:translateY(-5px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition-duration:.14s}
+  .specimen:hover .card-front::after {background:linear-gradient(110deg,transparent calc(var(--glint,50%) - 22%),#fff3da36 var(--glint,50%),transparent calc(var(--glint,50%) + 22%))}
+}
+.specimen.turned .card-rotor {transform:rotateY(180deg);transition-duration:.4s}
+.list .specimen {aspect-ratio:auto;height:235px}
+.list .card-front img {width:34%}
+.list .card-front::before {background:linear-gradient(90deg,transparent 10%,var(--ink) 35%)}
+.list .card-copy,.list .card-ribbon {left:36%}
+
+/* Code, personal records and contact */
+.code-work {grid-template-columns:1fr 1.7fr;align-items:start}
+.code-work p,.journal p {color:var(--text-secondary);line-height:1.8;font-size:16px}
+.file-list {margin:28px 0;display:grid}
+.file-list button,.record,.skills>div {display:flex;gap:14px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 0}
+.file-list button {font:14px monospace;color:var(--text-secondary);text-align:left}
+.file-list button[aria-current=true],.file-list button:hover,.record code,.editor button,.solve output {color:var(--gold)}
+.file-list button[aria-current=true]::after {content:'✦'}
+.editor,.solve {position:relative;border:1px solid var(--frame);background:#081123eb;box-shadow:inset 0 0 0 6px #0b1629,inset 0 0 0 7px #edcb892f;border-radius:16px;padding:10px;overflow:hidden}
+.editor>div:first-child,.editor button {display:flex;gap:8px;align-items:center}
+.editor>div:first-child {justify-content:space-between;border-bottom:1px solid var(--line);padding:14px;font-size:13px}
+.editor pre {padding:20px;font:13px/1.8 Consolas,monospace;color:#d5dfef;overflow:auto;height:365px;tab-size:2}
+.simulation {position:absolute;inset:65px 10px 10px;background:var(--ink);padding:15px;overflow:auto}
+.simulation pre {white-space:pre-wrap;height:auto;padding:10px 0}
+.toolkit {margin:54px 0 16px}
+.skills {display:grid;grid-template-columns:repeat(4,1fr);column-gap:30px}
+.skills span,.record span {font-size:13px;color:var(--text-secondary)}
+.record {display:grid;grid-template-columns:1fr 1.25fr auto}
+.journal {min-height:352px}
+.journal h3 {margin:12px 0 18px}
+.personal-best {display:block;font:italic 400 clamp(56px,6vw,90px)/1.4 var(--display);color:var(--gold);letter-spacing:-.05em}
+.team {display:grid;grid-template-columns:repeat(3,1fr);gap:5%;align-content:center}
+.solve {padding:38px;text-align:center}
+.solve code {font:14px/1.8 monospace;color:var(--text-secondary)}
+.solve output {display:block;font:48px/1.6 monospace;margin-top:20px}
+.solve .actions {justify-content:center;margin-bottom:0}
+.journal + blockquote,#sports blockquote {text-align:center;font:italic 22px/1.6 var(--display);color:#f5dfb6;margin:60px auto 0;max-width:640px}
+#contact .theme-text-muted {margin-bottom:20px}
+#portfolio-footer {background:#080f20cc}
+@media(max-width:1100px){
+  .art-shelf {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .game .card-summary {font-size:13px}
+  .specimen.game {aspect-ratio:1.08}
+  .skills {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:800px){
+  .split,.team,.game-shelf {grid-template-columns:minmax(0,1fr)}
+  .team {gap:30px}
+  .section-head {margin-bottom:24px}
+  .section-head .resume-link {margin-left:0;font-size:13px}
+  .filters button {padding:0 12px;font-size:12px}
+  .art-shelf {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .specimen.game {aspect-ratio:auto;height:clamp(330px,70vw,440px)}
+  .editor pre {height:320px}
+  .solve {padding:24px}
+  .journal {min-height:auto}
+  .record {font-size:14px;gap:6px}
+  .skills {gap:0 15px}
+  .skills>div {align-items:start;flex-direction:column;gap:4px}
+  .skills span {font-size:12px}
+  .code-work .actions {margin-bottom:0}
+  .list .card-summary {font-size:12px}
+}
+@media(max-width:570px){
+  .art-shelf {gap:12px}
+  .art .card-front::after {inset:7px}
+  .art .card-front img,.art .card-front::before {inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}
+  .art .card-ribbon,.art .card-copy {left:14px;right:14px}
+  .art .rarity {gap:2px}
+  .art .card-ribbon {top:15px;font-size:9px;gap:3px;letter-spacing:0}
+  .art .card-copy {bottom:17px}
+  .art .card-copy strong {overflow-wrap:anywhere;font-size:clamp(16px,4.6vw,23px);margin:3px 0 0}
+  .art .card-copy svg,.art-shelf:not(.list) .card-meta {display:none}
+  .art .card-front::before {background:linear-gradient(0deg,#040a17 3%,#040a17db 25%,transparent 60%,transparent 72%,#050d21ce)}
+  .list .art {height:320px}
+  .list .art .card-front::before {background:linear-gradient(0deg,#040a17 3%,#040a17e8 36%,transparent 75%,#050d21ce)}
+  .list .card-summary {margin:7px 0 0}
+  .game .card-copy strong {font-size:22px}
+  .game .card-copy {left:21px;right:21px;bottom:22px}
+  .game .card-summary {margin-right:12px}
+  .art-shelf:not(.list) .art {aspect-ratio:.65}
+}

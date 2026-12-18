@@ -38,49 +38,49 @@ interface ThemeVisualConfig {
 
 const THEME_VISUALS: Record<SectionId, ThemeVisualConfig> = {
   hero: {
-    r: 255,
-    g: 211,
-    b: 144,
+    r: 246,
+    g: 209,
+    b: 145,
     curvature: 0.18, // Subtle organic fluid arcs
     curveFreq: 0.002,
     maxDistance: 135,
   },
   engineering: {
-    r: 249,
-    g: 115,
-    b: 22, // #f97316 Rust Orange
+    r: 246,
+    g: 209,
+    b: 145,
     curvature: 0.0, // Strictly straight precision CAD/circuit lines
     curveFreq: 0.0,
     maxDistance: 125,
   },
   gamedev: {
-    r: 168,
-    g: 85,
-    b: 247, // #a855f7 Cyber Neon Purple
+    r: 246,
+    g: 209,
+    b: 145,
     curvature: 0.38, // Dynamic undulating wave arcs
     curveFreq: 0.003,
     maxDistance: 140,
   },
   art: {
-    r: 45,
-    g: 212,
-    b: 191, // #2dd4bf Aquamarine Seafoam
+    r: 246,
+    g: 209,
+    b: 145,
     curvature: 0.45, // Fluid, calligraphic aesthetic ribbons
     curveFreq: 0.0022,
     maxDistance: 145,
   },
   sports: {
-    r: 14,
-    g: 165,
-    b: 233, // #0ea5e9 Refined Athletic Sky Blue
+    r: 246,
+    g: 209,
+    b: 145,
     curvature: 0.28, // Parabolic ballistic trajectories
     curveFreq: 0.0025,
     maxDistance: 135,
   },
   contact: {
-    r: 255,
-    g: 87,
-    b: 34, // #ff5722 Connect Orange
+    r: 246,
+    g: 209,
+    b: 145,
     curvature: 0.2, // Resonant pulse curves
     curveFreq: 0.002,
     maxDistance: 135,
@@ -379,7 +379,7 @@ function GlobalConstellationCanvasComponent({ activeSection }: GlobalConstellati
     <canvas
       ref={canvasRef}
       id="global-constellation-canvas"
-      className="fixed inset-0 w-full h-full pointer-events-none z-[11]"
+      className="fixed inset-0 w-full h-full pointer-events-none z-[1]"
       aria-hidden="true"
     />
   );

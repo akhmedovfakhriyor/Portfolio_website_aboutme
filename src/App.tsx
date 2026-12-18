@@ -13,7 +13,8 @@ import { GlobalConstellationCanvas } from './components/GlobalConstellationCanva
 import { CollectionProvider } from './components/Collection';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { DisciplineShowcaseSection } from './components/DisciplineShowcaseSection';
+import { NightValley } from './components/NightValley';
+import { useSectionFlow } from './hooks/useSectionFlow';
 import { RustCodeExplorer } from './components/RustCodeExplorer';
 import { GameSection } from './components/GameSection';
 import { ArtSection } from './components/ArtSection';
@@ -26,6 +27,7 @@ import { useState, useEffect } from 'react';
 import { CommandPalette } from './components/CommandPalette';
 
 export default function App() {
+  useSectionFlow();
   const { activeSection, scrollToSection } = useThemeObserver();
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -40,7 +42,8 @@ export default function App() {
   }, []);
 
   return (
-    <div id="app-root" className="min-h-screen theme-canvas relative selection:bg-orange-500/20 selection:text-orange-500 overflow-x-clip">
+    <div id="app-root" className="min-h-screen theme-canvas relative  overflow-x-clip">
+      <div className="sky"><NightValley/></div>
       <GlobalConstellationCanvas activeSection={activeSection}/>
       <Navbar
         activeSection={activeSection}
@@ -56,8 +59,7 @@ export default function App() {
         <ArtSection />
         <RustCodeExplorer />
         <SportsSection />
-        <DisciplineShowcaseSection onNavigate={scrollToSection} />
-        <ContactSection
+        <ContactSection onNavigate={scrollToSection}
           onOpenResume={() => setIsResumeOpen(true)}
         />
       </main>
@@ -83,7 +85,7 @@ export default function App() {
           onClick={() => scrollToSection('hero')}
           aria-label="Scroll to top"
           title="Back to top"
-          className="group w-12 h-12 rounded-full border theme-border bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 shadow-xl hover:shadow-2xl hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-md"
+          className="back-top"
         >
           <ArrowUp className="w-5 h-5 transition-transform duration-200 group-hover:-translate-y-0.5 stroke-[2.5]" />
         </button>
