@@ -23,7 +23,9 @@ export function useSectionFlow() {
       const depth = reduced.matches ? 0 : .55 * clamp(window.scrollY / height) + .45 * travel;
       if (sky) {
         sky.style.transform = 'translateY(' + -depth * 7 + 'vh)';
-        sky.style.opacity = String(1 - .69 * smooth(clamp(window.scrollY / height)));
+        const dusk = smooth(clamp(window.scrollY / height));
+        sky.style.setProperty('--dusk', String(dusk));
+        sky.style.setProperty('--phase', String(reduced.matches ? 0 : dusk));
       }
       sections.forEach((section, i) => {
         const content = section.querySelector<HTMLElement>(':scope > .wrap');

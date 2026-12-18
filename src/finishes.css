@@ -29,9 +29,12 @@
   --metal:linear-gradient(125deg,#b5751d,#fff1bf 18%,#cb8d28 31%,#ffe18a 42%,#986822 61%,#fff2a8 82%,#b07522);
 }
 [data-tier=gold] .card-front::after {border:3px double #ffdf94c9}
+/* Gold catches light only on the double rim, never across the artwork. */
 [data-tier=gold] .foil {
-  background:repeating-conic-gradient(from var(--spin) at var(--light-x) var(--light-y),#ffad2424,transparent 7deg,#ffe58d29 12deg,transparent 20deg),
-    radial-gradient(circle at var(--light-x) var(--light-y),#ffda7657,transparent 45%);
+  inset:12px;border-radius:7px;padding:3px;
+  background:radial-gradient(ellipse at var(--light-x) var(--light-y),#ffe5a499,transparent 50%);
+  mask:linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);
+  mask-composite:exclude;
 }
 [data-tier=diamond] {
   --rim:#adf5ff;
@@ -95,6 +98,7 @@
 }
 @media(max-width:570px){
   .art .foil {inset:3px}
+  .art[data-tier=gold] .foil {inset:7px}
   .art .card-ribbon svg {width:10px}
   .art .card-ribbon {gap:2px}
   .art .card-front::after {inset:7px}

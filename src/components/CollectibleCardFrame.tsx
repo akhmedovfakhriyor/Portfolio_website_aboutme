@@ -5,6 +5,30 @@ import { useCollected } from './Collection';
 
 const emblems = { silver: Orbit, gold: Crown, diamond: Gem, epic: MoonStar, prismatic: Pyramid };
 
+// Keep the cover underneath the preview. A quick pass over a card should
+// neither load a clip nor replace the artwork.
+function GamePreview({work, active}: {work: GameProject; active: boolean}) {
+  const [mounted, setMounted] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (active === mounted) return;
+    const timer = window.setTimeout(() => {
+      setMounted(active);
+      setReady(false);
+    }, active ? 240 : 400);
+    return () => window.clearTimeout(timer);
+  }, [active, mounted]);
+
+  // Keep the fading layer in the DOM even when the media is cached.
+  const className = active && ready ? 'preview playing' : 'preview';
+  return <span className={className} aria-hidden="true">
+    {mounted && (work.previewVideo
+    ? <video src={work.previewVideo} muted autoPlay loop playsInline aria-hidden="true"
+        onPlaying={() => setReady(true)} onError={() => setReady(false)}/>
+    : <img src={work.previewGif} alt="" onLoad={() => setReady(true)}/>)}
+  </span>;
+}
+
 type CardProps = {
   featured?: string;
   onSelect?: () => void;
@@ -65,9 +89,7 @@ export function CollectibleCardFrame({work, number, open, onOpen, featured, onSe
     <span className="card-rotor">
       <span className="card-front">
         <img loading={featured ? 'eager' : 'lazy'} src={game ? work.thumbnail : work.imageUrl} alt=""/>
-        {game && preview && !open && !onSelect && (work.previewVideo
-          ? <video src={work.previewVideo} muted autoPlay loop playsInline aria-hidden="true"/>
-          : <img src={work.previewGif} alt=""/>)}
+        {game && <GamePreview work={work} active={preview && !turning && !open && !onSelect}/>}
         <span className="foil" aria-hidden="true"/>
         <span className="card-ribbon">
           <span>№ {serial}</span>

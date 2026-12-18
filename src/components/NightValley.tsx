@@ -25,19 +25,7 @@ function paint(canvas: HTMLCanvasElement) {
       ctx.fillRect(x,y-1,1,3);
     }
   }
-  const moon = Math.floor(w * (w < h ? .83 : .5));
-  const yMoon = Math.floor(h * (w < h ? .16 : .26));
-  const radius = Math.max(9, Math.floor(w*.026));
-  const glow = ctx.createRadialGradient(moon,yMoon,0,moon,yMoon,radius*5);
-  glow.addColorStop(0,'#ffdf98a8');
-  glow.addColorStop(1,'#ffd38c00');
-  ctx.fillStyle=glow;
-  ctx.fillRect(0,0,w,h);
-  ctx.fillStyle='#ffedbd';
-  for(let y=-radius;y<=radius;y++){
-    const dx=Math.round(Math.sqrt(radius**2-y**2));
-    ctx.fillRect(moon-dx,yMoon+y,2*dx+1,1);
-  }
+  const sunX = Math.floor(w * (canvas.clientWidth <= 800 ? .83 : .5));
   for(let i=0;i<80;i++){
     const x=random()*w, y=Math.floor((.29+random()*.31)*h);
     ctx.fillStyle='#ffc19c22';
@@ -71,7 +59,7 @@ function paint(canvas: HTMLCanvasElement) {
     ctx.fillStyle='#101c3999';
     ctx.fillRect(0,y,w,1);
     ctx.fillStyle='#f9b37a99';
-    const x=moon+(random()-.5)*(dy+8);
+    const x=sunX+(random()-.5)*(dy+8);
     ctx.fillRect(Math.floor(x),y,Math.floor(random()*15),1);
   }
   ctx.fillStyle='#080f20';
@@ -91,5 +79,8 @@ export function NightValley(){
     observer.observe(canvas);
     return ()=>observer.disconnect();
   },[]);
-  return <canvas ref={ref} className="valley" aria-hidden="true"/>;
+  return <>
+    <canvas ref={ref} className="valley" aria-hidden="true"/>
+    <div className="celestial" aria-hidden="true"><span/></div>
+  </>;
 }

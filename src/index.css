@@ -203,7 +203,28 @@ button, a {cursor:pointer}
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 }
 .sky {position:fixed;inset:0;height:107lvh;pointer-events:none}
-.valley {image-rendering:pixelated}
+.valley {image-rendering:pixelated;opacity:calc(1 - .69 * var(--dusk,0))}
+/* The sky moves independently from the foreground. Slide a transparent
+   circular cutout across the sun so stars remain visible through the crescent. */
+.celestial {
+  --phase-pct:calc(100% * var(--phase,0));
+  --light:color-mix(in srgb,#ffedbd,#d7eaff var(--phase-pct));
+  --diameter:clamp(38px,5vw,90px);position:absolute;z-index:1;aspect-ratio:1;width:var(--diameter);
+  left:calc(50% + 10% * var(--phase,0) * var(--phase,0) * var(--phase,0));top:26%;
+  transform:translate(-50%,-50%) scale(calc(1 - .19 * var(--phase,0)));
+  opacity:calc(1 - .28 * var(--dusk,0));
+}
+.celestial::before {
+  content:'';position:absolute;inset:-195%;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,#ffda8ea3,#93bcff61 var(--phase-pct)),transparent);
+}
+.celestial span {
+  display:block;width:100%;height:100%;background:var(--light);border-radius:50%;
+  mask-image:radial-gradient(circle calc(var(--diameter) * .51) at calc(162% - 91% * var(--phase,0)) 32%,transparent 97%,black 100%);
+}
+@media(max-width:800px){
+  .celestial {left:83%;top:max(122px,17%);--diameter:clamp(36px,7vw,48px)}
+}
 .sky::after {
   content:'';
   background:linear-gradient(to top,#080f20,transparent 16%),linear-gradient(90deg,#060d20de 0%,#070f23bc 28%,transparent 56%);
