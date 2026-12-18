@@ -59,7 +59,7 @@ export default function App() {
         <ArtSection />
         <RustCodeExplorer />
         <SportsSection />
-        <ContactSection onNavigate={scrollToSection}
+        <ContactSection
           onOpenResume={() => setIsResumeOpen(true)}
         />
       </main>

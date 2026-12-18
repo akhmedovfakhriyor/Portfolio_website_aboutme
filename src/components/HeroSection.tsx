@@ -1,5 +1,6 @@
+import { CollectibleCardFrame } from './CollectibleCardFrame';
 import { useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Diamond, Github, Linkedin, Send } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Github, Linkedin, Send } from 'lucide-react';
 import { ARTWORKS, GAME_PROJECTS, PERSONAL_INFO } from '../data/portfolioData';
 import { Artwork, GameProject, SectionId } from '../types';
 import { GameModal } from './GameModal';
@@ -22,19 +23,15 @@ function FeaturedDeck() {
         {picks.map(({work,name}, i) => {
           const position = (i - current + picks.length) % picks.length;
           const isGame = 'thumbnail' in work;
-          return <button key={work.id} className={'folio-card position-' + position}
-            aria-label={(position ? 'Show ' : 'Open ') + work.title}
-            onClick={() => position ? setCurrent(i) : isGame ? setGame(work) : setArt(work)}>
-            <img src={isGame ? work.thumbnail : work.imageUrl} alt="" fetchPriority={position ? 'auto' : 'high'}/>
-            <span className="engraving"/>
-            <span className="edition">№ 0{i+1}</span>
-            <span className="gem"><Diamond size={14} fill="currentColor"/></span>
-            <span className="caption">
-              <small>{isGame ? 'Game development' : work.category}</small>
-              <strong>{name}</strong>
-              <ArrowUpRight size={22}/>
-            </span>
-          </button>
+          const number = (isGame ? GAME_PROJECTS.indexOf(work) : ARTWORKS.indexOf(work)) + 1;
+          return <div className={'folio-card position-' + position} key={work.id}>
+            <CollectibleCardFrame
+              work={work} number={number} featured={name}
+              open={game === work || art === work}
+              onSelect={position ? () => setCurrent(i) : undefined}
+              onOpen={() => isGame ? setGame(work) : setArt(work)}
+            />
+          </div>
         })}
       </div>
       <div className="deck-nav">

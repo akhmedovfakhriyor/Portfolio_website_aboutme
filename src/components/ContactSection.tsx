@@ -1,5 +1,3 @@
-import { Discipline3DSlider } from './Discipline3DSlider';
-import { SectionId } from '../types';
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
@@ -9,7 +7,7 @@ const channels = [
   { id:'telegram', label:'Telegram', value:PERSONAL_INFO.telegramHandle, href:PERSONAL_INFO.telegram }
 ];
 
-export function ContactSection({onNavigate, onOpenResume}: {onNavigate: (id: SectionId) => void; onOpenResume: () => void}) {
+export function ContactSection({onOpenResume}: {onOpenResume: () => void}) {
   const [copied, setCopied] = useState('');
   async function copy(value: string) {
     try {
@@ -31,6 +29,8 @@ export function ContactSection({onNavigate, onOpenResume}: {onNavigate: (id: Sec
           Feel free to reach out about systems engineering, game development or 3D art direction.
         </p>
         <p className="mt-6 text-sm theme-text-muted">{PERSONAL_INFO.location}</p>
+      </div>
+      <div>
         {channels.map(({id,label,value,href}) => <div className="channel" key={id}>
           <a href={href}><small>{label}</small>{value} <ArrowUpRight size={16}/></a>
           <button id={'copy-'+id+'-btn'} onClick={() => copy(value)} aria-label={'Copy '+label}>
@@ -42,7 +42,6 @@ export function ContactSection({onNavigate, onOpenResume}: {onNavigate: (id: Sec
           <ArrowUpRight/>
         </button>
       </div>
-      <Discipline3DSlider onNavigate={onNavigate}/>
     </div>
   </section>
 }

@@ -1,435 +1,87 @@
-import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { X, Download, ExternalLink, Mail, Send, MapPin, FileText, Loader2, Check } from 'lucide-react';
-import { RESUME_DATA } from '../data/portfolioData';
-import { generateResumePdf } from '../utils/generateResumePdf';
+import { useEffect, useRef, useState } from 'react';
+import { Download, X, ArrowUpRight, MapPin } from 'lucide-react';
+import { RESUME_DATA as cv } from '../data/portfolioData';
 
-interface ResumeModalProps {
-  isOpen: boolean;
-  onClose: () => void;
+const skills = [
+  ['Programming', cv.skills.programming],
+  ['Engines & tools', cv.skills.enginesAndTools],
+  ['Art & design', cv.skills.artAndDesign],
+] as const;
+
+function Points({items}: {items: string[]}) {
+  return <ul>{items.map(item => <li key={item}>{item}</li>)}</ul>;
 }
 
-export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
-  const resumePaperRef = useRef<HTMLDivElement>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [downloadSuccess, setDownloadSuccess] = useState(false);
+export function ResumeModal({isOpen, onClose}: {isOpen: boolean; onClose: () => void}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [first, last] = cv.name.split(' ');
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
-
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    if (!isOpen) return;
+    const panel = dialog.current!;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    panel.showModal();
     return () => {
-      document.body.style.overflow = 'unset';
+      panel.close();
+      document.body.style.overflow = previous;
     };
   }, [isOpen]);
 
-  const handleDownloadPDF = async () => {
-    if (isGenerating) return;
-
+  async function download() {
+    setBusy(true);
     try {
-      setIsGenerating(true);
-      // Small tick to render the loading state smoothly
-      await new Promise((resolve) => setTimeout(resolve, 150));
-      
+      const {generateResumePdf} = await import('../utils/generateResumePdf');
       generateResumePdf();
-      
-      setDownloadSuccess(true);
-      setTimeout(() => setDownloadSuccess(false), 3000);
-    } catch (err) {
-      console.error('Failed to generate PDF:', err);
-      // Seamless browser print fallback if needed
+    } catch {
       window.print();
     } finally {
-      setIsGenerating(false);
+      setBusy(false);
     }
-  };
+  }
 
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto no-scrollbar">
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-black/80 backdrop-blur-md"
-          />
-
-          {/* Modal Container */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 20 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="relative w-full max-w-4xl bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] z-10"
-          >
-            {/* Action Bar Header */}
-            <div className="px-4 sm:px-6 py-3.5 border-b border-slate-700/80 bg-slate-950/70 flex items-center justify-between gap-3 shrink-0">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center shrink-0">
-                  <FileText className="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-white font-mono leading-none">
-                    {RESUME_DATA.name} — Resume / CV
-                  </h3>
-                  <p className="text-[11px] text-slate-400 font-mono mt-1">
-                    Junior Game Developer (C# / Unity)
-                  </p>
-                </div>
-              </div>
-
-              {/* Single Download PDF Button & Close */}
-              <div className="flex items-center gap-2">
-                <button
-                  id="download-resume-pdf-btn"
-                  onClick={handleDownloadPDF}
-                  disabled={isGenerating}
-                  className="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 disabled:opacity-75 disabled:cursor-not-allowed text-white font-mono text-xs font-bold flex items-center gap-2 transition-all shadow-md shadow-orange-600/25 cursor-pointer"
-                  title="Download Resume as PDF"
-                >
-                  {isGenerating ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin text-white" />
-                      <span>Generating PDF...</span>
-                    </>
-                  ) : downloadSuccess ? (
-                    <>
-                      <Check className="w-4 h-4 text-emerald-300" />
-                      <span>Downloaded!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Download className="w-4 h-4" />
-                      <span>Download PDF</span>
-                    </>
-                  )}
-                </button>
-
-                <button
-                  id="close-resume-modal-btn"
-                  onClick={onClose}
-                  className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors ml-1 cursor-pointer"
-                  aria-label="Close modal"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Scrollable Printable Document Paper */}
-            <div className="p-3 sm:p-8 overflow-y-auto flex-1 bg-slate-950/40 no-scrollbar">
-              <div
-                ref={resumePaperRef}
-                id="printable-resume-paper"
-                className="max-w-3xl mx-auto bg-white text-slate-900 p-4 sm:p-10 rounded-xl shadow-lg font-sans leading-relaxed text-sm overflow-hidden break-words [overflow-wrap:anywhere]"
-              >
-                {/* Header info */}
-                <div className="border-b border-slate-300 pb-4 mb-5">
-                  <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                    {RESUME_DATA.name}
-                  </h1>
-                  <div className="text-sm font-semibold text-slate-700 mt-1">
-                    {RESUME_DATA.title}
-                  </div>
-
-                  <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 font-mono break-all [overflow-wrap:anywhere]">
-                    <a href={`mailto:${RESUME_DATA.email}`} className="hover:text-orange-600 transition-colors inline-flex items-center gap-1">
-                      <Mail className="w-3 h-3 text-slate-400 shrink-0" />
-                      <span>{RESUME_DATA.email}</span>
-                    </a>
-                    <span>•</span>
-                    <a href={RESUME_DATA.telegram} target="_blank" rel="noreferrer" className="text-sky-600 hover:underline transition-colors inline-flex items-center gap-1 font-semibold">
-                      <Send className="w-3 h-3 text-sky-500 shrink-0" />
-                      <span>{RESUME_DATA.telegramHandle}</span>
-                    </a>
-                    <span>•</span>
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
-                      <span>{RESUME_DATA.location}</span>
-                    </span>
-                  </div>
-
-                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-700 font-mono break-all [overflow-wrap:anywhere]">
-                    <span>
-                      GitHub:{' '}
-                      <a href={RESUME_DATA.github} target="_blank" rel="noreferrer" className="text-sky-700 hover:underline font-semibold break-all">
-                        {RESUME_DATA.githubDisplay}
-                      </a>
-                    </span>
-                    <span>•</span>
-                    <span>
-                      itch.io:{' '}
-                      <a href={RESUME_DATA.itch} target="_blank" rel="noreferrer" className="text-sky-700 hover:underline font-semibold break-all">
-                        {RESUME_DATA.itchDisplay}
-                      </a>
-                    </span>
-                    <span>•</span>
-                    <span>
-                      Website:{' '}
-                      <a href={RESUME_DATA.website} target="_blank" rel="noreferrer" className="text-sky-700 hover:underline font-semibold break-all">
-                        {RESUME_DATA.websiteDisplay}
-                      </a>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Section 1: Career Objective */}
-                <div className="mb-5">
-                  <h2 className="text-xs font-bold tracking-wider uppercase text-slate-900 border-b border-slate-300 pb-1 mb-2">
-                    CAREER OBJECTIVE
-                  </h2>
-                  <p className="text-xs sm:text-[13px] text-slate-700 leading-normal break-words">
-                    {RESUME_DATA.careerObjective}
-                  </p>
-                </div>
-
-                {/* Section 2: Skills */}
-                <div className="mb-5">
-                  <h2 className="text-xs font-bold tracking-wider uppercase text-slate-900 border-b border-slate-300 pb-1 mb-2">
-                    SKILLS
-                  </h2>
-                  <div className="text-xs sm:text-[13px] space-y-1 text-slate-700">
-                    <div>
-                      <span className="font-bold text-slate-900">Programming:</span>{' '}
-                      {RESUME_DATA.skills.programming.join(', ')}
-                    </div>
-                    <div>
-                      <span className="font-bold text-slate-900">Engines & Tools:</span>{' '}
-                      {RESUME_DATA.skills.enginesAndTools.join(', ')}
-                    </div>
-                    <div>
-                      <span className="font-bold text-slate-900">Art & Design:</span>{' '}
-                      {RESUME_DATA.skills.artAndDesign.join(', ')}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Section 3: Projects */}
-                <div className="mb-5">
-                  <h2 className="text-xs font-bold tracking-wider uppercase text-slate-900 border-b border-slate-300 pb-1 mb-3">
-                    PROJECTS (UNITY UNLESS NOTED)
-                  </h2>
-
-                  <div className="space-y-4">
-                    {/* Project 1 */}
-                    <div>
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs sm:text-[13px]">
-                        <span className="font-bold text-slate-900">
-                          Procedural Creature Animation & AI Locomotion
-                        </span>
-                        <span className="text-slate-500 font-mono text-[11px]">
-                          Feb 2026 – May 2026
-                        </span>
-                      </div>
-                      <ul className="list-disc list-outside ml-4 mt-1 space-y-1 text-xs text-slate-700 leading-normal">
-                        <li>
-                          Trained a four-legged creature&apos;s walking gait with reinforcement learning in Unity ML-Agents — about 12 million steps over 2 days of training.
-                        </li>
-                        <li>
-                          Creature moves using physics-driven procedural animation instead of hand-authored animation clips, including a separate rope/snake-like creature.
-                        </li>
-                        <li>
-                          Procedural physics reactions trigger when an enemy enters the creature&apos;s detection radius.
-                        </li>
-                      </ul>
-                      <div className="mt-1.5 text-xs text-slate-600 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 break-all [overflow-wrap:anywhere]">
-                        <span className="font-semibold text-slate-700 shrink-0">More:</span>
-                        <a href="https://github.com/akhmedovfakhriyor/Procedural_animation_4legs" target="_blank" rel="noreferrer" className="text-sky-700 hover:underline break-all">
-                          github.com/akhmedovfakhriyor/Procedural_animation_4legs
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* Project 2 */}
-                    <div>
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs sm:text-[13px]">
-                        <span className="font-bold text-slate-900">
-                          Pixel-Perfect Pixelated Camera
-                        </span>
-                        <span className="text-slate-500 font-mono text-[11px]">
-                          Jun 2025 – Jul 2025
-                        </span>
-                      </div>
-                      <ul className="list-disc list-outside ml-4 mt-1 space-y-1 text-xs text-slate-700 leading-normal">
-                        <li>
-                          Pixels stay visually stable at any camera angle, with no shimmer during movement — the problem this demo was built to solve.
-                        </li>
-                        <li>
-                          Camera renders at a lower resolution and upscales for the pixelated look; trigonometry snaps movement to pixel boundaries to prevent shimmer.
-                        </li>
-                        <li>
-                          Implemented with custom shaders. Standalone tech demo, not tied to a specific game.
-                        </li>
-                      </ul>
-                    </div>
-
-                    {/* Project 3 */}
-                    <div>
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs sm:text-[13px]">
-                        <span className="font-bold text-slate-900">
-                          Vae-mond — Shadow & Reality Puzzle
-                        </span>
-                        <span className="text-slate-500 font-mono text-[11px]">
-                          Oct 2025 – Nov 2025
-                        </span>
-                      </div>
-                      <ul className="list-disc list-outside ml-4 mt-1 space-y-1 text-xs text-slate-700 leading-normal">
-                        <li>
-                          Player swaps control between two characters at once: a girl exploring a 3D room and her shadow, which navigates the walls as a 2D platformer.
-                        </li>
-                        <li>
-                          Shadows cast by the 3D objects double as platform geometry on the 2D side.
-                        </li>
-                      </ul>
-                      <div className="mt-1.5 text-xs text-slate-600 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 break-all [overflow-wrap:anywhere]">
-                        <span className="font-semibold text-slate-700 shrink-0">Play:</span>
-                        <a href="https://s0far.itch.io/vae-mond" target="_blank" rel="noreferrer" className="text-sky-700 hover:underline break-all">
-                          s0far.itch.io/vae-mond
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* Project 4 */}
-                    <div>
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs sm:text-[13px]">
-                        <span className="font-bold text-slate-900">
-                          3D Tetris
-                        </span>
-                        <span className="text-slate-500 font-mono text-[11px]">
-                          Dec 2025
-                        </span>
-                      </div>
-                      <ul className="list-disc list-outside ml-4 mt-1 text-xs text-slate-700 leading-normal">
-                        <li>
-                          Classic Tetris mechanics — rotation, collision, line clears (WebGL).
-                        </li>
-                      </ul>
-                    </div>
-
-                    {/* Project 5 */}
-                    <div>
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs sm:text-[13px]">
-                        <span className="font-bold text-slate-900">
-                          File Explorer in Rust
-                        </span>
-                        <span className="text-slate-500 font-mono text-[11px]">
-                          Mar 2025 – May 2025
-                        </span>
-                      </div>
-                      <ul className="list-disc list-outside ml-4 mt-1 text-xs text-slate-700 leading-normal">
-                        <li>
-                          Search returns results in under 0.1 ms across a local test set of roughly 7 million files — built in Rust to replace Windows&apos; slow native file search.
-                        </li>
-                      </ul>
-                      <div className="mt-1.5 text-xs text-slate-600 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 break-all [overflow-wrap:anywhere]">
-                        <span className="font-semibold text-slate-700 shrink-0">Code:</span>
-                        <a href="https://github.com/akhmedovfakhriyor/file-explorer" target="_blank" rel="noreferrer" className="text-sky-700 hover:underline break-all">
-                          github.com/akhmedovfakhriyor/file-explorer
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* Project 6 */}
-                    <div>
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs sm:text-[13px]">
-                        <span className="font-bold text-slate-900">
-                          Personal portfolio Website
-                        </span>
-                        <span className="text-slate-500 font-mono text-[11px]">
-                          Sep 2026
-                        </span>
-                      </div>
-                      <div className="mt-1 text-xs text-slate-600 break-all [overflow-wrap:anywhere]">
-                        Website:{' '}
-                        <a href="https://akhmedovfakhriyor-aboutme.vercel.app" target="_blank" rel="noreferrer" className="text-sky-700 hover:underline break-all">
-                          akhmedovfakhriyor-aboutme.vercel.app
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* Game Jams */}
-                    <div className="pt-1 text-xs text-slate-700 break-words">
-                      <span className="font-bold text-slate-900">Game Jams:</span>{' '}
-                      1st place (solo), Astana IT University internal game jam — against ~8 teams of 1–4 people. Participant, GMTK Game Jam.
-                    </div>
-                  </div>
-                </div>
-
-                {/* Section 4: Other Experience */}
-                <div className="mb-5">
-                  <h2 className="text-xs font-bold tracking-wider uppercase text-slate-900 border-b border-slate-300 pb-1 mb-3">
-                    OTHER EXPERIENCE (NON-GAMEDEV)
-                  </h2>
-
-                  <div className="space-y-3">
-                    <div>
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs sm:text-[13px]">
-                        <span className="font-bold text-slate-900">
-                          1C Developer-Implementer — LLP First Bit, Astana
-                        </span>
-                        <span className="text-slate-500 font-mono text-[11px]">
-                          Apr 2026 – Present
-                        </span>
-                      </div>
-                      <ul className="list-disc list-outside ml-4 mt-1 text-xs text-slate-700 leading-normal">
-                        <li>
-                          Works with Microsoft SQL Server as the database backend for 1C:Accounting deployments.
-                        </li>
-                      </ul>
-                    </div>
-
-                    <div>
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs sm:text-[13px]">
-                        <span className="font-bold text-slate-900">
-                          1C Intern — LLP Office Expert, Almaty
-                        </span>
-                        <span className="text-slate-500 font-mono text-[11px]">
-                          May 2025 – Aug 2025
-                        </span>
-                      </div>
-                      <ul className="list-disc list-outside ml-4 mt-1 text-xs text-slate-700 leading-normal">
-                        <li>
-                          Basic analytical work related to the implementation of 1C ERP systems.
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Section 5: Education */}
-                <div>
-                  <h2 className="text-xs font-bold tracking-wider uppercase text-slate-900 border-b border-slate-300 pb-1 mb-2">
-                    EDUCATION
-                  </h2>
-                  <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs sm:text-[13px]">
-                    <span className="font-bold text-slate-900">
-                      {RESUME_DATA.education.degree}, {RESUME_DATA.education.institution}
-                    </span>
-                    <span className="text-slate-500 font-mono text-[11px]">
-                      {RESUME_DATA.education.period}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+  if (!isOpen) return null;
+  return <dialog ref={dialog} className="resume" aria-labelledby="resume-name"
+    onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="resume-bar">
+      <span className="eyebrow">✦ Résumé</span>
+      <button className="primary" id="download-resume-pdf-btn" disabled={busy} onClick={download}>
+        <Download size={15}/> {busy ? 'Preparing…' : 'Download PDF'}
+      </button>
+      <button id="close-resume-modal-btn" aria-label="Close résumé" onClick={onClose}><X size={19}/></button>
+    </div>
+    <article id="printable-resume-paper" tabIndex={0}>
+      <h1 id="resume-name">{first} <em>{last}</em></h1>
+      <div className="cv-role">{cv.title}<span><MapPin size={14}/>{cv.location}</span></div>
+      <div className="cv-links">
+        <a href={'mailto:' + cv.email}>{cv.email}</a>
+        {[[cv.telegram,cv.telegramHandle],[cv.github,'GitHub'],[cv.itch,'Itch.io'],[cv.website,'Portfolio']].map(([href,label]) =>
+          <a key={href} href={href} target="_blank" rel="noreferrer">{label}<ArrowUpRight size={13}/></a>)}
+      </div>
+      <p>{cv.careerObjective}</p>
+      <h2>Skills</h2>
+      <dl>{skills.map(([label,items]) => <div key={label}><dt>{label}</dt><dd>{items.join(' · ')}</dd></div>)}</dl>
+      <h2>Projects</h2>
+      {cv.projects.map(project => <section key={project.title}>
+        <h3>{project.title}<span>{project.period}</span></h3>
+        <div className="cv-links">
+          {project.engine && <small>{project.engine}</small>}
+          {project.links.map(link => <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}<ArrowUpRight size={13}/></a>)}
         </div>
-      )}
-    </AnimatePresence>
-  );
+        <Points items={project.bullets}/>
+      </section>)}
+      <h2>Game jams</h2>
+      <Points items={cv.gameJams}/>
+      <h2>Experience</h2>
+      {cv.experience.map(job => <section key={job.company}>
+        <h3>{job.role}<span>{job.period}</span></h3>
+        <p>{job.company}, {job.location}</p>
+        <Points items={job.bullets}/>
+      </section>)}
+      <h2>Education</h2>
+      <h3>{cv.education.degree}<span>{cv.education.period}</span></h3>
+      <p>{cv.education.institution}</p>
+    </article>
+  </dialog>;
 }

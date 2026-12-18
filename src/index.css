@@ -150,56 +150,6 @@ section.theme-canvas {
   background-image: none !important;
 }
 
-/* Dedicated Print Styles for Resume */
-@media print {
-  body * {
-    visibility: hidden;
-  }
-  #printable-resume-paper,
-  #printable-resume-paper * {
-    visibility: visible;
-  }
-  #printable-resume-paper {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    box-shadow: none !important;
-    border: none !important;
-  }
-}
-
-/* Slow Metallic & Foil Collectible Card Shine Sweep (Triggered on Card Hover) */
-@keyframes card-shine-sweep {
-  0% {
-    transform: translateX(-160%) skewX(-24deg);
-    opacity: 0;
-  }
-  6% {
-    opacity: 1;
-  }
-  76% {
-    transform: translateX(280%) skewX(-24deg);
-    opacity: 1;
-  }
-  84% {
-    opacity: 0;
-    transform: translateX(280%) skewX(-24deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(280%) skewX(-24deg);
-  }
-}
-
-.animate-card-shine {
-  animation: card-shine-sweep 5.4s cubic-bezier(0.3, 0, 0.25, 1) infinite;
-  will-change: transform, opacity;
-}
-
-
 @theme {
   --font-sans: 'Manrope Variable', Arial, sans-serif;
 }
@@ -266,7 +216,7 @@ button, a {cursor:pointer}
 }
 
 .intro {display:grid;grid-template-columns:48% 52%;align-items:center;padding:clamp(70px,7vw,108px) 0}
-.eyebrow, .theme-badge, .caption small, .edition, .deck-nav span {
+.eyebrow, .theme-badge, .deck-nav span {
   font:500 11px/1.5 Consolas, monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--gold)
 }
 .eyebrow {gap:12px}
@@ -289,31 +239,12 @@ button, a {cursor:pointer}
 .fan {height:75cqw;position:relative;display:grid;place-items:center;isolation:isolate}
 .folio-card {
   position:absolute;width:45%;aspect-ratio:.682;border-radius:5%;
-  background:#141514;box-shadow:0 25px 50px #0009,0 4px 14px #0006;
-  border:1px solid #e1c48c;overflow:hidden;
   transform:translate(var(--dx),var(--dy)) rotate(var(--angle));
   transition:transform .55s cubic-bezier(.2,.75,.25,1),filter .4s;
 }
 .position-0 {--dx:0%;--dy:-3%;--angle:0deg;z-index:2}
 .position-1 {--dx:44%;--dy:5%;--angle:14deg;filter:brightness(.72)}
 .position-2 {--dx:-44%;--dy:5%;--angle:-14deg;filter:brightness(.72)}
-@media(hover:hover){
-  .folio-card:hover {transform:translate(var(--dx),calc(var(--dy) - 4%)) rotate(var(--angle));filter:brightness(1.04)}
-}
-.folio-card img {position:absolute;inset:1.6% 2.4%;width:95.2%;height:96.8%;object-fit:cover;border-radius:4%}
-.folio-card::after {
-  content:'';position:absolute;inset:1.6% 2.4%;border-radius:4%;
-  background:linear-gradient(160deg,#fff2,transparent 38%),linear-gradient(0deg,#090a0b 0%,#0a0b0ce6 10%,transparent 39%,transparent 83%,#08090982)
-}
-.engraving {position:absolute;inset:3.2% 4.8%;border:1px solid #fae1adbf;border-radius:2%;z-index:1}
-.edition,.gem,.caption {position:absolute;z-index:1}
-.edition,.gem {top:6%;color:#fff0cf;text-shadow:0 1px 5px #0009}
-.edition {left:10%;font-size:2cqw}
-.gem {right:10%}
-.caption {inset:auto 10% 8%;text-align:left}
-.caption small {display:block;font-size:1.62cqw}
-.caption strong {display:block;max-width:87%;font:normal 5cqw/1.06 Georgia,serif;margin-top:1cqw}
-.caption svg {position:absolute;bottom:0;right:0;color:var(--gold);width:3.5cqw}
 .deck-nav {position:relative;justify-content:center;gap:20px;margin-top:7cqw}
 .deck-nav button {width:38px;height:38px;display:grid;place-items:center;background:var(--bg-canvas)}
 .deck-nav span {gap:12px}

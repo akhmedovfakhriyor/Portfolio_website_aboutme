@@ -1,0 +1,105 @@
+/* Each finish owns its edge metal, embossing and interaction with light. */
+.specimen {
+  --light-x:42%;
+  --light-y:32%;
+  --spin:0deg;
+  --halo:#0000;
+}
+.specimen .card-rotor {pointer-events:none}
+.card-front {border-width:2px}
+.card-back svg {margin:auto}
+.card-back small,.card-front .card-meta,.card-ribbon {color:var(--rim)}
+.card-front .card-ribbon {text-shadow:0 1px 3px #000,0 1px 8px #000}
+.rarity {font-weight:600}
+.foil {
+  position:absolute;inset:6px;border-radius:10px;opacity:0;transition:opacity .36s;
+  mix-blend-mode:screen;pointer-events:none;
+  mask-image:linear-gradient(transparent,#000 20% 65%,transparent 94%);
+}
+[data-tier=silver] {
+  --rim:#d7e0ea;
+  --metal:linear-gradient(130deg,#76869b,#f4f8ff 22%,#738097 44%,#eff3fc 73%,#8997aa);
+}
+[data-tier=silver] .foil {
+  background:linear-gradient(114deg,transparent calc(var(--light-x) - 12%),#e0edff54 var(--light-x),transparent calc(var(--light-x) + 12%));
+}
+[data-tier=gold] {
+  --rim:#ffe099;
+  --halo:#ffba411f;
+  --metal:linear-gradient(125deg,#b5751d,#fff1bf 18%,#cb8d28 31%,#ffe18a 42%,#986822 61%,#fff2a8 82%,#b07522);
+}
+[data-tier=gold] .card-front::after {border:3px double #ffdf94c9}
+[data-tier=gold] .foil {
+  background:repeating-conic-gradient(from var(--spin) at var(--light-x) var(--light-y),#ffad2440,transparent 7deg,#ffe58d48 12deg,transparent 20deg),
+    radial-gradient(circle at var(--light-x) var(--light-y),#ffda7699,transparent 45%);
+}
+[data-tier=diamond] {
+  --rim:#adf5ff;
+  --halo:#60dbff21;
+  --metal:repeating-conic-gradient(from 23deg,#277699 0deg 12deg,#97edf8 12deg 22deg,#fff 22deg 27deg,#55c2ed 27deg 36deg);
+}
+[data-tier=diamond] .card-front::after {
+  background:linear-gradient(135deg,#d1fbff 0 9px,transparent 10px) top left,
+    linear-gradient(-45deg,#d1fbff 0 9px,transparent 10px) bottom right;
+}
+[data-tier=diamond] .foil {
+  background:repeating-conic-gradient(from 30deg,#c4fbff80 0deg 60deg,#62beff4f 60deg 120deg,transparent 120deg 180deg) 0 0/44px 76px;
+  mask-image:radial-gradient(ellipse at var(--light-x) var(--light-y),black,transparent 55%);
+}
+[data-tier=epic] {
+  --rim:#e2c4ff;
+  --halo:#a472ff33;
+  --metal:linear-gradient(150deg,#755abf,#eedcff 22%,#976de5 45%,#69459c 60%,#eab7ff 82%,#9572dd);
+}
+[data-tier=epic] .card-front::after {border-color:#dfc3ffb5;box-shadow:inset 0 0 24px #815ae749}
+[data-tier=epic] .foil {
+  background:radial-gradient(circle,#fff 1px,transparent 1.6px) 4px 2px/31px 37px,
+    radial-gradient(circle,#f3caff 1px,transparent 2px) 0 2px/51px 67px,
+    radial-gradient(ellipse at var(--light-x) var(--light-y),#d883ffa8,#603bdf66 31%,transparent 64%);
+  mask-image:radial-gradient(ellipse at var(--light-x) var(--light-y),black,transparent 62%);
+}
+[data-tier=prismatic] {
+  --rim:#fff0e6;
+  --halo:#e794db38;
+  --metal:conic-gradient(from 30deg,#ffc5f3,#9ad9ff,#b2ffdc,#ffec99,#fc9bc8,#aa93ff,#8fefff,#ffc5f3);
+}
+[data-tier=prismatic] .card-front::after {
+  border:1px solid transparent;background:var(--metal) border-box;
+  mask:linear-gradient(black 0 0) padding-box,linear-gradient(black 0 0);
+  mask-composite:exclude;
+}
+[data-tier=prismatic] .rarity svg {color:#fabcfa;filter:drop-shadow(1px 1px #45ccd8)}
+[data-tier=prismatic] .foil {
+  background:repeating-linear-gradient(calc(116deg + var(--spin)),#fa7bbd88,#ffcd676e,#a8ec8075,#69e5ff85,#937aff80,#fa7bbd88 44%);
+  mask-image:linear-gradient(110deg,transparent calc(var(--light-x) - 42%),black var(--light-x),transparent calc(var(--light-x) + 42%));
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .specimen:hover .foil {opacity:1}
+}
+.featured {height:100%;aspect-ratio:auto}
+.featured .card-copy {inset:auto 10% 8%}
+.featured .card-copy strong {font-size:5cqw}
+.featured .card-meta {font-size:clamp(7px,1.6cqw,11px)}
+.featured .card-ribbon {inset:6% 9% auto;font-size:clamp(8px,1.8cqw,12px)}
+.featured .card-front::after {inset:3.2% 4.8%}
+.featured .card-front img,.featured .card-front video,.featured .card-front::before,.featured .foil {
+  inset:1.6% 2.4%;width:95.2%;height:96.8%
+}
+.featured .card-front {box-shadow:0 25px 50px #0008,0 4px 14px #0006,0 0 24px var(--halo)}
+@container (width < 435px){
+  .featured .card-ribbon {letter-spacing:0;gap:3px}
+  .featured .rarity {gap:3px}
+  .featured .card-ribbon svg {width:10px}
+  .featured .card-copy svg {width:14px}
+  .featured .card-copy strong {margin-top:2px}
+}
+@media(max-width:570px){
+  .art .foil {inset:3px}
+  .art .card-ribbon svg {width:10px}
+  .art .card-ribbon {gap:2px}
+  .art .card-front::after {inset:7px}
+}
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+  .specimen:active:not(.turned) .card-rotor {transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition-duration:.12s}
+  .specimen:active .foil {opacity:1;transition-duration:.1s}
+}

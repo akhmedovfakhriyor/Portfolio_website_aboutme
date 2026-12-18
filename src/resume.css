@@ -1,0 +1,50 @@
+.resume {
+  margin:auto;width:min(880px,94vw);max-width:none;max-height:90dvh;
+  color:var(--text-secondary);background:var(--ink);
+  border:1px solid var(--frame);border-radius:18px;
+  box-shadow:0 32px 110px #010615b3;overflow:hidden;
+  font-size:15px;line-height:1.75;
+}
+.resume[open] {display:flex;flex-direction:column}
+.resume::backdrop {background:#030a19be;backdrop-filter:blur(10px)}
+.resume-bar,.resume-bar button,.cv-links,.cv-links a,.cv-role,.cv-role span,.resume h3 {display:flex;align-items:center;gap:9px}
+.resume-bar {padding:16px clamp(16px,4vw,48px);border-bottom:1px solid var(--line)}
+.resume-bar button {font-size:13px;font-weight:700;height:39px;padding:0 16px}
+.resume-bar .primary {margin-left:auto}
+#close-resume-modal-btn {border:1px solid var(--line);border-radius:50%;padding:0;width:39px;justify-content:center}
+#close-resume-modal-btn:hover {color:var(--gold);border-color:currentColor}
+.resume article {
+  padding:clamp(20px,4vw,48px);overflow:auto;overscroll-behavior:contain;
+  background:radial-gradient(ellipse 85% 350px at 90% 0%,#243253,transparent);
+  overflow-wrap:anywhere;
+}
+.resume h1,.resume h2 {font:500 clamp(38px,5vw,62px)/1.1 var(--display);letter-spacing:-.045em;color:var(--paper)}
+.resume em,.cv-links a,.resume li::marker {color:var(--gold)}
+.cv-role,.resume h3 {flex-wrap:wrap;justify-content:space-between;line-height:1.5;color:var(--paper);font-size:17px;font-weight:600;margin:12px 0 5px}
+.cv-role span,.resume h3 span,.cv-links small {font:12px/1.5 monospace;letter-spacing:.02em;color:var(--text-muted)}
+.cv-links {font-size:13px;flex-wrap:wrap;gap:5px 18px;margin:14px 0 22px}
+.cv-links a {gap:3px}
+.cv-links a:hover {text-decoration:underline}
+.resume h2 {font-size:32px;margin:34px 0 16px;display:flex;align-items:center;gap:22px}
+.resume h2::after {content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--frame),transparent)}
+.resume dl div {display:grid;grid-template-columns:155px 1fr;padding:6px 0}
+.resume dt {font-weight:600;color:var(--paper)}
+.resume section + section {margin-top:26px}
+.resume section .cv-links {margin:4px 0 8px}
+.resume ul {list-style:disc;padding-left:19px;margin-top:8px}
+.resume li + li {margin-top:5px}
+@media(max-width:580px){
+  .resume {font-size:14px;max-height:94dvh}
+  .resume-bar {padding:12px;gap:6px}
+  .resume-bar button {font-size:12px;padding:0 10px}
+  .resume-bar .eyebrow {font-size:10px;letter-spacing:.06em}
+  .resume dl div {grid-template-columns:1fr}
+  .resume h3,.cv-role {flex-direction:column;align-items:start;gap:4px;font-size:16px}
+}
+@media print {
+  body:has(.resume[open]) #app-root > :not(.resume) {display:none}
+  .resume[open],.resume article {position:static;display:block;max-height:none;width:100%;overflow:visible;background:white;box-shadow:none;border:none;padding:0}
+  .resume * {color:black!important}
+  .resume .resume-bar {display:none}
+  .resume section {break-inside:avoid}
+}
