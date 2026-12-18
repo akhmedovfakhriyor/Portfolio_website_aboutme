@@ -207,7 +207,7 @@ button, a {cursor:pointer}
 /* The sun and crescent share a scroll position and switch beyond the viewport. */
 .celestial {
   --phase-pct:calc(100% * var(--phase,0));
-  --light:color-mix(in srgb,#ffedbd,#d7eaff var(--phase-pct));
+  --light:color-mix(in srgb,#f1e4c4,#d7eaff var(--phase-pct));
   --diameter:clamp(38px,5vw,90px);position:absolute;z-index:1;aspect-ratio:1;width:var(--diameter);
   left:var(--orbit-x,50%);top:var(--orbit-y,26vh);
   transform:translate(-50%,-50%) scale(calc(1 - .19 * var(--phase,0)));
@@ -215,7 +215,7 @@ button, a {cursor:pointer}
 }
 .celestial::before {
   content:'';position:absolute;inset:-195%;border-radius:50%;opacity:var(--glow,1);
-  background:radial-gradient(closest-side,color-mix(in srgb,#ffda8e78,#93bcff48 var(--phase-pct)),transparent);
+  background:radial-gradient(closest-side,color-mix(in srgb,#f6db9f68,#93bcff48 var(--phase-pct)),transparent);
 }
 .celestial span {
   display:block;width:100%;height:100%;background:var(--light);border-radius:50%;
