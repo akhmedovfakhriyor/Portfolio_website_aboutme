@@ -1,3 +1,4 @@
+import { MediaThumbnail } from './MediaPreview';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Play, X } from 'lucide-react';
@@ -93,7 +94,7 @@ export function CardViewer({work, media, onClose, onAdjacent, children}: ViewerP
                     }
                   }}
                   onClick={() => setIndex(i)}>
-                  {game && url === work.previewVideo ? <Play size={15}/> : <img src={url} alt=""/>}
+                  {game && url === work.previewVideo ? <Play size={15}/> : <MediaThumbnail src={url}/>}
                 </button>
               ) : <span>Browse collection</span>}
             </div>

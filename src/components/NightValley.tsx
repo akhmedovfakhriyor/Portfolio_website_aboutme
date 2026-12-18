@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 // Render at a low native resolution so ridges, trees and reflections share a pixel grid.
-function paint(canvas: HTMLCanvasElement) {
+function paint(canvas: HTMLCanvasElement, shimmer: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const scale = Math.max(2, canvas.clientWidth / 650);
@@ -25,7 +25,7 @@ function paint(canvas: HTMLCanvasElement) {
       ctx.fillRect(x,y-1,1,3);
     }
   }
-  const sunX = Math.floor(w * (canvas.clientWidth <= 800 ? .83 : .5));
+
   for(let i=0;i<80;i++){
     const x=random()*w, y=Math.floor((.29+random()*.31)*h);
     ctx.fillStyle='#ffc19c22';
@@ -53,14 +53,20 @@ function paint(canvas: HTMLCanvasElement) {
       if(i>=2 && random()<.42)pine(x,y+2,Math.floor(3+random()*(i-1)*h*.021));
     }
   });
+  // The small reflection layer follows the light without redrawing the landscape.
+  const light = shimmer.getContext('2d');
+  if (!light) return;
+  shimmer.width = Math.round(w * .18);
+  shimmer.height = Math.round(h * .15);
+  light.fillStyle = '#ffd79988';
   for(let y=lake;y<h;y++){
     const dy=y-lake;
     ctx.drawImage(canvas,0,lake-dy-1,w,1,Math.floor((random()-.5)*6),y,w,1);
     ctx.fillStyle='#101c3999';
     ctx.fillRect(0,y,w,1);
-    ctx.fillStyle='#f9b37a99';
-    const x=sunX+(random()-.5)*(dy+8);
-    ctx.fillRect(Math.floor(x),y,Math.floor(random()*15),1);
+    const x=shimmer.width * (.5 + (random()-.5) * (.18 + dy/h*3));
+    const length=Math.ceil(random()*shimmer.width*.15);
+    light.fillRect(Math.floor(x-length/2),dy,length,1);
   }
   ctx.fillStyle='#080f20';
   for(let x=0;x<w;x++){
@@ -73,14 +79,17 @@ function paint(canvas: HTMLCanvasElement) {
 
 export function NightValley(){
   const ref=useRef<HTMLCanvasElement>(null);
+  const reflection=useRef<HTMLCanvasElement>(null);
   useEffect(()=>{
     const canvas=ref.current!;
-    const observer=new ResizeObserver(()=>paint(canvas));
+    const shimmer=reflection.current!;
+    const observer=new ResizeObserver(()=>paint(canvas, shimmer));
     observer.observe(canvas);
     return ()=>observer.disconnect();
   },[]);
   return <>
     <canvas ref={ref} className="valley" aria-hidden="true"/>
+    <canvas ref={reflection} className="lake-glint" aria-hidden="true"/>
     <div className="celestial" aria-hidden="true"><span/></div>
   </>;
 }

@@ -33,12 +33,12 @@
 [data-tier=gold] .foil {
   --beam:calc(var(--light-x) * .74 + var(--light-y) * .26);
   background:linear-gradient(118deg,
-    transparent calc(var(--beam) - 27%),
-    #ffb74812 calc(var(--beam) - 11%),
+    transparent calc(var(--beam) - 32%),
+    #ffb74812 calc(var(--beam) - 13%),
     #ffd47a29 var(--beam),
     #fff1af37 calc(var(--beam) + 2%),
-    #ffe5ad12 calc(var(--beam) + 8%),
-    transparent calc(var(--beam) + 22%));
+    #ffe5ad12 calc(var(--beam) + 10%),
+    transparent calc(var(--beam) + 27%));
 }
 [data-tier=diamond] {
   --rim:#adf5ff;

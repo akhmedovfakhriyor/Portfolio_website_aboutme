@@ -1,3 +1,4 @@
+import { MediaPreview, stillFrame } from './MediaPreview';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Crown, Gem, MoonStar, Orbit, Pyramid } from 'lucide-react';
 import { ARTWORKS, GAME_PROJECTS } from '../data/portfolioData';
@@ -5,30 +6,6 @@ import type { Artwork, GameProject } from '../types';
 import { useCollected } from './Collection';
 
 const emblems = { silver: Orbit, gold: Crown, diamond: Gem, epic: MoonStar, prismatic: Pyramid };
-
-// Keep the cover underneath the preview. A quick pass over a card should
-// neither load a clip nor replace the artwork.
-function GamePreview({work, active}: {work: GameProject; active: boolean}) {
-  const [mounted, setMounted] = useState(false);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    if (active === mounted) return;
-    const timer = window.setTimeout(() => {
-      setMounted(active);
-      setReady(false);
-    }, active ? 240 : 400);
-    return () => window.clearTimeout(timer);
-  }, [active, mounted]);
-
-  // Keep the fading layer in the DOM even when the media is cached.
-  const className = active && ready ? 'preview playing' : 'preview';
-  return <span className={className} aria-hidden="true">
-    {mounted && (work.previewVideo
-    ? <video src={work.previewVideo} muted autoPlay loop playsInline aria-hidden="true"
-        onPlaying={() => setReady(true)} onError={() => setReady(false)}/>
-    : <img src={work.previewGif} alt="" onLoad={() => setReady(true)}/>)}
-  </span>;
-}
 
 function serialFor(work: GameProject | Artwork) {
   const index = 'thumbnail' in work ? GAME_PROJECTS.indexOf(work) : ARTWORKS.indexOf(work);
@@ -56,6 +33,8 @@ type CardProps = {
 
 export function CollectibleCardFrame({work, open, onOpen, featured, onSelect}: CardProps) {
   const game = 'thumbnail' in work;
+  const cover = game ? work.thumbnail : stillFrame(work.imageUrl);
+  const clip = game ? work.previewVideo ?? work.previewGif : cover !== work.imageUrl ? work.imageUrl : undefined;
   const kind = game ? 'game' : 'art';
   const collected = useCollected(work.id);
   const [preview, setPreview] = useState(false);
@@ -105,8 +84,8 @@ export function CollectibleCardFrame({work, open, onOpen, featured, onSelect}: C
   >
     <span className="card-rotor">
       <span className="card-front">
-        <img loading={featured ? 'eager' : 'lazy'} src={game ? work.thumbnail : work.imageUrl} alt=""/>
-        {game && <GamePreview work={work} active={preview && !turning && !open && !onSelect}/>}
+        <img loading={featured ? 'eager' : 'lazy'} src={cover} alt=""/>
+        {clip && <MediaPreview src={clip} video={game && !!work.previewVideo} active={preview && !turning && !open && !onSelect}/>}
         <span className="foil" aria-hidden="true"/>
         <CardRibbon work={work}/>
         <span className="card-copy">

@@ -33,8 +33,9 @@ main > section:not(#hero) > .wrap::before {
 .card-rotor {transform-style:preserve-3d;transition:transform .46s cubic-bezier(.2,.65,.32,1)}
 .card-front,.card-back {backface-visibility:hidden;border:1px solid transparent;background:linear-gradient(var(--ink),var(--ink)) padding-box,var(--metal) border-box;overflow:hidden;box-shadow:0 14px 32px #01061488,0 0 20px var(--halo,transparent)}
 .card-front img,.card-front video {position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;border-radius:11px}
-.card-front .preview {position:absolute;inset:0;opacity:0;transition:opacity .36s ease-in-out}
-.card-front .preview.playing {opacity:1;transition-duration:.62s}
+.animated-thumb {position:relative;display:block;width:100%;height:100%;min-height:0}
+.preview {position:absolute;inset:0;opacity:0;transition:opacity .36s ease-in-out}
+.preview.playing {opacity:1;transition-duration:.62s}
 .card-front::before {content:'';inset:6px;z-index:1;border-radius:11px;background:linear-gradient(0deg,#040a17 3%,#040b19de 18%,transparent 63%,transparent 72%,#050d21bd)}
 .game .card-front::before {background:linear-gradient(0deg,#040a17 3%,#040a17e8 26%,transparent 67%,transparent 77%,#050d21b8)}
 .card-front::after,.card-back::after {content:'';inset:12px;border:1px solid var(--rim);border-radius:7px;z-index:2;pointer-events:none}

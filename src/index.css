@@ -210,20 +210,25 @@ button, a {cursor:pointer}
   --phase-pct:calc(100% * var(--phase,0));
   --light:color-mix(in srgb,#ffedbd,#d7eaff var(--phase-pct));
   --diameter:clamp(38px,5vw,90px);position:absolute;z-index:1;aspect-ratio:1;width:var(--diameter);
-  left:calc(50% + 10% * var(--phase,0) * var(--phase,0) * var(--phase,0));top:26%;
+  left:var(--orbit-x,50%);top:var(--orbit-y,26vh);
   transform:translate(-50%,-50%) scale(calc(1 - .19 * var(--phase,0)));
-  opacity:calc(1 - .28 * var(--dusk,0));
+  opacity:calc(.73 - .32 * var(--dusk,0));
 }
 .celestial::before {
   content:'';position:absolute;inset:-195%;border-radius:50%;
-  background:radial-gradient(closest-side,color-mix(in srgb,#ffda8ea3,#93bcff61 var(--phase-pct)),transparent);
+  background:radial-gradient(closest-side,color-mix(in srgb,#ffda8e78,#93bcff48 var(--phase-pct)),transparent);
 }
 .celestial span {
   display:block;width:100%;height:100%;background:var(--light);border-radius:50%;
   mask-image:radial-gradient(circle calc(var(--diameter) * .51) at calc(162% - 91% * var(--phase,0)) 32%,transparent 97%,black 100%);
 }
 @media(max-width:800px){
-  .celestial {left:83%;top:max(122px,17%);--diameter:clamp(36px,7vw,48px)}
+  .celestial {--diameter:clamp(36px,7vw,48px)}
+}
+.lake-glint {
+  position:absolute;top:79%;height:15%;left:var(--orbit-x,50%);width:18%;
+  transform:translateX(-50%);image-rendering:pixelated;opacity:var(--reflection,0);
+  mask-image:linear-gradient(black,transparent);
 }
 .sky::after {
   content:'';

@@ -25,7 +25,17 @@ export function useSectionFlow() {
         sky.style.transform = 'translateY(' + -depth * 7 + 'vh)';
         const dusk = smooth(clamp(window.scrollY / height));
         sky.style.setProperty('--dusk', String(dusk));
-        sky.style.setProperty('--phase', String(reduced.matches ? 0 : dusk));
+        const phase = reduced.matches ? 0 : dusk;
+        sky.style.setProperty('--phase', String(phase));
+
+        // Sweep through the upper sky, slowing down naturally at either horizon.
+        const mobile = window.innerWidth <= 800;
+        const arc = reduced.matches ? 0 : travel * 2 * Math.PI;
+        const x = mobile ? 50 + 36 * Math.cos(arc + .41) : 50 + 46.8 * Math.sin(arc * 1.12) * phase;
+        const y = mobile ? 17 + 14 * Math.sin(arc) ** 2 : 26 + 11 * Math.sin(arc * 2) * phase;
+        sky.style.setProperty('--orbit-x', x + '%');
+        sky.style.setProperty('--orbit-y', Math.max(y, 100 * (top + 43) / window.innerHeight + depth * 7) + 'vh');
+        sky.style.setProperty('--reflection', String((1 - .72 * dusk) * clamp((38 - Math.abs(x - 50)) / 18)));
       }
       sections.forEach((section, i) => {
         const content = section.querySelector<HTMLElement>(':scope > .wrap');
