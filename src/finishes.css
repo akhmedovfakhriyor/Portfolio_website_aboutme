@@ -25,13 +25,13 @@
 }
 [data-tier=gold] {
   --rim:#ffe099;
-  --halo:#ffba411f;
+  --halo:#ffba4115;
   --metal:linear-gradient(125deg,#b5751d,#fff1bf 18%,#cb8d28 31%,#ffe18a 42%,#986822 61%,#fff2a8 82%,#b07522);
 }
 [data-tier=gold] .card-front::after {border:3px double #ffdf94c9}
 [data-tier=gold] .foil {
-  background:repeating-conic-gradient(from var(--spin) at var(--light-x) var(--light-y),#ffad2440,transparent 7deg,#ffe58d48 12deg,transparent 20deg),
-    radial-gradient(circle at var(--light-x) var(--light-y),#ffda7699,transparent 45%);
+  background:repeating-conic-gradient(from var(--spin) at var(--light-x) var(--light-y),#ffad2424,transparent 7deg,#ffe58d29 12deg,transparent 20deg),
+    radial-gradient(circle at var(--light-x) var(--light-y),#ffda7657,transparent 45%);
 }
 [data-tier=diamond] {
   --rim:#adf5ff;
