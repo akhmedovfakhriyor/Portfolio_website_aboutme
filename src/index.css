@@ -1,116 +1,9 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* 
-  =============================================================================
-  MULTI-DISCIPLINARY TINT ENGINE (EXCLUSIVELY DARK MODE)
-  Each discipline possesses its own distinctive atmospheric cybernetic tint.
-  =============================================================================
-*/
-
-/* --- DARK MODE BASE DEFAULTS (Uniform obsidian canvas for entire page) --- */
-:root,
-html,
-body,
-.dark,
-html.dark {
-  --bg-canvas: #090d16;
-  --bg-secondary: #0f1523;
-  --surface-card: #131b2e;
-  --surface-card-hover: #19243d;
-  --surface-elevated: #1e2b48;
-  --border-subtle: #1e293b;
-  --border-highlight: #f97316;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --accent-primary: #f97316;
-  --accent-secondary: #fb923c;
-  --accent-glow: rgba(249, 115, 22, 0.22);
-  --nav-bg: rgba(9, 13, 22, 0.88);
-  --badge-bg: rgba(249, 115, 22, 0.16);
-  --badge-text: #fdba74;
-  --theme-name: "Global Dark";
-}
-
-/* Dark Mode: Hero (Warm Amber / Orange accent) */
-:root.dark.theme-hero,
-body.dark.theme-hero,
-html.dark .theme-hero {
-  --border-highlight: #f97316;
-  --accent-primary: #f97316;
-  --accent-secondary: #fb923c;
-  --accent-glow: rgba(249, 115, 22, 0.22);
-  --badge-bg: rgba(249, 115, 22, 0.16);
-  --badge-text: #fdba74;
-  --theme-name: "Overview";
-}
-
-/* Dark Mode: Engineering / Rust (Industrial Rust / Copper accent) */
-:root.dark.theme-tech,
-body.dark.theme-tech,
-html.dark .theme-tech {
-  --border-highlight: #ea580c;
-  --accent-primary: #ea580c;
-  --accent-secondary: #f97316;
-  --accent-glow: rgba(234, 88, 12, 0.24);
-  --badge-bg: rgba(234, 88, 12, 0.18);
-  --badge-text: #fdba74;
-  --theme-name: "Engineering";
-}
-
-/* Dark Mode: Game Dev (Cyber-Violet / Neon Purple accent) */
-:root.dark.theme-game,
-body.dark.theme-game,
-html.dark .theme-game {
-  --border-highlight: #c084fc;
-  --accent-primary: #a855f7;
-  --accent-secondary: #c084fc;
-  --accent-glow: rgba(168, 85, 247, 0.28);
-  --badge-bg: rgba(168, 85, 247, 0.2);
-  --badge-text: #e9d5ff;
-  --theme-name: "Game Dev";
-}
-
-/* Dark Mode: Art Gallery (Luminous Jade / Aquamarine accent) */
-:root.dark.theme-art,
-body.dark.theme-art,
-html.dark .theme-art {
-  --border-highlight: #2dd4bf;
-  --accent-primary: #2dd4bf;
-  --accent-secondary: #14b8a6;
-  --accent-glow: rgba(45, 212, 191, 0.26);
-  --badge-bg: rgba(45, 212, 191, 0.18);
-  --badge-text: #5eead4;
-  --theme-name: "Art Gallery";
-}
-
-/* Dark Mode: Sports & Athletics (Refined Calm Sky Blue - toned down from glaring blue) */
-:root.dark.theme-sports,
-body.dark.theme-sports,
-html.dark .theme-sports {
-  --border-highlight: #38bdf8;
-  --accent-primary: #38bdf8;
-  --accent-secondary: #0ea5e9;
-  --accent-glow: rgba(56, 189, 248, 0.24);
-  --badge-bg: rgba(14, 165, 233, 0.16);
-  --badge-text: #7dd3fc;
-  --theme-name: "Athletics";
-}
-
-/* Dark Mode: Contact (Glowing Sunset Ember accent) */
-:root.dark.theme-contact,
-body.dark.theme-contact,
-html.dark .theme-contact {
-  --border-highlight: #ff5722;
-  --accent-primary: #ff5722;
-  --accent-secondary: #f97316;
-  --accent-glow: rgba(255, 87, 34, 0.26);
-  --badge-bg: rgba(255, 87, 34, 0.18);
-  --badge-text: #fdba74;
-  --theme-name: "Connect";
-}
-
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/bodoni-moda";
+@import "@fontsource-variable/bodoni-moda/wght-italic.css";
 /* Universal Smooth Transitions for Theme Engine - Snappy, Synchronized Cross-Fade */
 :root {
   --theme-transition-duration: 0.35s;
@@ -307,3 +200,156 @@ section.theme-canvas {
 }
 
 
+@theme {
+  --font-sans: 'Manrope Variable', Arial, sans-serif;
+}
+:root {
+  --gold:#edcb89;
+  --line:#ffffff21;
+  --paper:#f6f3ea;
+  --bg-canvas:#101112;
+  --bg-secondary:#141516;
+  --surface-card:#191b1d;
+  --surface-card-hover:#202225;
+  --surface-elevated:#26282b;
+  --border-subtle:#ffffff21;
+  --border-highlight:var(--gold);
+  --text-primary:var(--paper);
+  --text-secondary:#b8babd;
+  --text-muted:#9c9fa4;
+  --accent-primary:var(--gold);
+  --accent-secondary:#f9dfae;
+  --accent-glow:#edcb8924;
+  --nav-bg:#101112ed;
+  --badge-bg:transparent;
+  --badge-text:var(--gold);
+}
+button, a {cursor:pointer}
+:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
+.wrap {width:min(88%,1216px);margin:auto}
+#main-navbar {
+  position:fixed; inset:0 0 auto; z-index:50;
+  background:var(--nav-bg); backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner, .nav-inner nav, .resume-link, .actions, .actions button, .profiles, .deck-nav, .deck-nav span, .eyebrow {
+  display:flex;align-items:center
+}
+.nav-inner {height:76px;justify-content:space-between;font-weight:600;font-size:14px}
+.signature {color:var(--gold);margin-right:74px}
+.nav-inner nav {gap:clamp(22px,3vw,48px);color:#b7b7ba}
+.nav-inner nav button {position:relative;padding:12px 0}
+.nav-inner nav button[aria-current], .nav-inner nav button:hover, .profiles a:hover, .secondary:hover {color:var(--gold)}
+.nav-inner nav button[aria-current]::after {content:'';position:absolute;inset:auto 35% 3px;height:2px;background:currentColor}
+.resume-link, .deck-nav button {border:1px solid #ffffff40;border-radius:99px;transition:.2s}
+.resume-link {gap:10px;padding:10px 18px}
+.resume-link:hover, .deck-nav button:hover {border-color:var(--gold);color:var(--gold)}
+.menu-btn {display:none}
+#hero {
+  padding-top:76px;
+  background:radial-gradient(ellipse 45% 75% at 73% 49%,#98826722,transparent);
+}
+.intro {display:grid;grid-template-columns:48% 52%;align-items:center;padding:clamp(70px,7vw,108px) 0}
+.eyebrow, .theme-badge, .caption small, .edition, .deck-nav span {
+  font:500 11px/1.5 Consolas, monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--gold)
+}
+.eyebrow {gap:12px}
+.spark {font-size:21px;line-height:1}
+.intro h1 {
+  margin:24px 0 26px;
+  font:500 clamp(70px,7.55vw,108px)/.96 'Bodoni Moda Variable',Georgia,serif;
+  letter-spacing:-.065em;
+}
+.intro h1 em {font-weight:400;color:var(--gold)}
+.intro p {max-width:485px;width:95%;color:#bcbdbf;font-size:clamp(15px,1.18vw,17px);line-height:1.75}
+.actions {gap:28px;margin:32px 0 38px}
+.actions button {font-size:14px;font-weight:700;gap:12px;transition:.2s;min-height:48px}
+.primary {padding:0 23px;background:var(--gold);color:#181711;border-radius:99px}
+.primary:hover {background:#ffe2ab;transform:translateY(-2px)}
+.profiles {color:#b4b5b8;gap:18px;font-size:12px}
+.profiles svg {width:18px;height:18px;stroke-width:1.7}
+.profiles span {padding-left:18px;border-left:1px solid #ffffff38}
+.showcase {position:relative;min-width:0;container-type:inline-size}
+.fan {height:75cqw;position:relative;display:grid;place-items:center;isolation:isolate}
+.fan::before, .fan::after {
+  content:'';position:absolute;width:87%;aspect-ratio:1;border-radius:100%;
+  border:1px solid #ebcc8e21;pointer-events:none;z-index:-1
+}
+.fan::after {width:99%;border-style:dashed;opacity:.65}
+.folio-card {
+  position:absolute;width:45%;aspect-ratio:.682;border-radius:5%;
+  background:#141514;box-shadow:0 25px 50px #0009,0 4px 14px #0006;
+  border:1px solid #e1c48c;overflow:hidden;
+  transform:translate(var(--dx),var(--dy)) rotate(var(--angle));
+  transition:transform .55s cubic-bezier(.2,.75,.25,1),filter .4s;
+}
+.position-0 {--dx:0%;--dy:-3%;--angle:0deg;z-index:2}
+.position-1 {--dx:44%;--dy:5%;--angle:14deg;filter:brightness(.72)}
+.position-2 {--dx:-44%;--dy:5%;--angle:-14deg;filter:brightness(.72)}
+@media(hover:hover){
+  .folio-card:hover {transform:translate(var(--dx),calc(var(--dy) - 4%)) rotate(var(--angle));filter:brightness(1.04)}
+}
+.folio-card img {position:absolute;inset:1.6% 2.4%;width:95.2%;height:96.8%;object-fit:cover;border-radius:4%}
+.folio-card::after {
+  content:'';position:absolute;inset:1.6% 2.4%;border-radius:4%;
+  background:linear-gradient(160deg,#fff2,transparent 38%),linear-gradient(0deg,#090a0b 0%,#0a0b0ce6 10%,transparent 39%,transparent 83%,#08090982)
+}
+.engraving {position:absolute;inset:3.2% 4.8%;border:1px solid #fae1adbf;border-radius:2%;z-index:1}
+.edition,.gem,.caption {position:absolute;z-index:1}
+.edition,.gem {top:6%;color:#fff0cf;text-shadow:0 1px 5px #0009}
+.edition {left:10%;font-size:2cqw}
+.gem {right:10%}
+.caption {inset:auto 10% 8%;text-align:left}
+.caption small {display:block;font-size:1.62cqw}
+.caption strong {display:block;max-width:87%;font:normal 5cqw/1.06 Georgia,serif;margin-top:1cqw}
+.caption svg {position:absolute;bottom:0;right:0;color:var(--gold);width:3.5cqw}
+.deck-nav {position:relative;justify-content:center;gap:20px;margin-top:7cqw}
+.deck-nav button {width:38px;height:38px;display:grid;place-items:center;background:var(--bg-canvas)}
+.deck-nav span {gap:12px}
+.deck-nav i {width:52px;height:1px;background:#edcb8975}
+main > section:not(#hero) {
+  min-height:auto;padding:74px 0;border-top:1px solid var(--line)
+}
+main > section > .max-w-7xl {width:min(88%,1216px);padding-inline:0}
+main > section > .absolute.pointer-events-none {display:none}
+main section .theme-badge {padding:0;margin-bottom:14px}
+main section .theme-badge svg {color:inherit}
+main section h2.theme-text-primary {font:500 clamp(36px,4vw,60px)/1.12 Georgia,serif;letter-spacing:-.045em}
+main section button[aria-pressed=true] {background:var(--gold);color:#111;box-shadow:none}
+@media(max-width:940px){
+  .signature {margin-right:0}
+  .profiles {gap:12px;font-size:11px}
+  .actions {gap:18px}
+  .actions button {gap:7px;font-size:13px}
+  .intro h1 {font-size:8vw}
+}
+@media(max-width:800px){
+  .nav-inner {height:64px}
+  .nav-inner nav {display:none}
+  .nav-inner nav.expanded {display:grid;position:absolute;inset:64px 0 auto;gap:0;background:#141516;padding:16px 6%;border-bottom:1px solid var(--line)}
+  .menu-btn {display:block;margin-left:20px}
+  .resume-link {margin-left:auto;padding:7px 14px}
+  #hero {padding-top:64px}
+  .intro {grid-template-columns:1fr;padding:54px 0;gap:52px;max-width:540px}
+  .intro h1 {font-size:min(16vw,90px)}
+  .intro p {width:100%}
+  .eyebrow {font-size:10px;letter-spacing:.09em}
+  .actions {margin:26px 0}
+  .primary {padding:0 17px}
+  .profiles span {padding-left:12px}
+  .showcase {width:100%}
+  .deck-nav {margin-top:10cqw}
+  main > section:not(#hero) {padding:48px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *, *::before, *::after {animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+.channel {display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:clamp(14px,1.5vw,21px)}
+.channel small {display:block;color:var(--text-muted);font-size:12px;margin-bottom:6px;font-weight:500}
+.channel a {overflow-wrap:anywhere}
+.channel svg {display:inline-block;vertical-align:middle;color:var(--gold);flex:none}
+.channel button {padding:8px}
+.channel button svg {width:18px}
+.channel:hover, #portfolio-footer button, #portfolio-footer a:hover {color:var(--gold)}
+#portfolio-footer a {color:var(--text-secondary)}

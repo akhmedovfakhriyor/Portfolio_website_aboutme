@@ -1,6 +1,5 @@
 import { useState, useRef } from 'react';
-import { motion, useTransform } from 'motion/react';
-import { useSectionMotion } from '../hooks/useSectionMotion';
+import { motion } from 'motion/react';
 import { GAME_PROJECTS } from '../data/portfolioData';
 import { GameProject } from '../types';
 import { GameCard } from './GameCard';
@@ -10,16 +9,7 @@ import { Gamepad2, Sparkles, Layers, Terminal, MonitorPlay } from 'lucide-react'
 export function GameSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
-  const { sectionY, sectionScale, sectionOpacity, scrollYProgress } = useSectionMotion(sectionRef, {
-    titleRef,
-  });
 
-  // Differential parallax layers
-  const bgY = useTransform(scrollYProgress, [0, 1], [-90, 90]);
-  const headerY = useTransform(scrollYProgress, [0, 1], [0, 0]);
-  const featuresY = useTransform(scrollYProgress, [0, 1], [0, 0]);
-  const cardsY = useTransform(scrollYProgress, [0, 1], [0, 0]);
-  
   const [selectedGame, setSelectedGame] = useState<GameProject | null>(null);
   const [engineFilter, setEngineFilter] = useState<string>('All');
 
@@ -30,26 +20,20 @@ export function GameSection() {
     : GAME_PROJECTS.filter((g) => g.engine === engineFilter);
 
   return (
-    <section id="gamedev" style={{ paddingTop: '0px', paddingLeft: '0px', paddingBottom: '66px' }} className="relative min-h-screen flex flex-col justify-center theme-canvas overflow-x-clip" ref={sectionRef}>
-      {/* Ambient Neon Purple Gradient with Parallax (hardware-accelerated, zero blur raster cost) */}
-      <motion.div
-        style={{ y: bgY }}
-        className="absolute top-1/3 left-10 w-[550px] h-[550px] bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.14)_0%,rgba(168,85,247,0.03)_50%,transparent_75%)] rounded-full pointer-events-none -z-10 will-change-transform transform-gpu"
-      />
+    <section id="gamedev" className="relative min-h-screen flex flex-col justify-center theme-canvas overflow-x-clip" ref={sectionRef}>
 
       <motion.div
-        style={{ scale: sectionScale, opacity: sectionOpacity, y: sectionY }}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full will-change-transform transform-gpu"
       >
         {/* Section Header */}
-        <motion.div ref={titleRef} style={{ y: headerY }} className="flex flex-col md:flex-row md:items-end justify-between mb-4 gap-6">
+        <motion.div ref={titleRef} className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold theme-badge mb-3">
               <Gamepad2 className="w-3.5 h-3.5 text-purple-400" />
-              <span>Discipline 02 // Game Development</span>
+              <span>01 / Game development</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight theme-text-primary">
-              Real-Time Worlds & ECS Simulations
+              Game projects
             </h2>
             <p className="mt-3 text-sm sm:text-base theme-text-secondary max-w-2xl leading-relaxed">
               Gameplay mechanics, character controllers, and procedural animation built in Unity.
@@ -61,6 +45,7 @@ export function GameSection() {
             {engines.map((eng) => (
               <button
                 key={eng}
+                aria-pressed={engineFilter === eng}
                 id={`engine-filter-${eng.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
                 onClick={() => setEngineFilter(eng)}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
@@ -76,7 +61,7 @@ export function GameSection() {
         </motion.div>
 
         {/* Feature Highlights Row */}
-        <motion.div style={{ y: featuresY }} className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+        <motion.div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           <div className="p-4 rounded-2xl border theme-border theme-card flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
               <MonitorPlay className="w-5 h-5" />
@@ -107,12 +92,12 @@ export function GameSection() {
         </motion.div>
 
         {/* Games Grid */}
-        <motion.div style={{ y: cardsY }} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-          {filteredGames.map((game, index) => (
+        <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+          {filteredGames.map((game) => (
             <GameCard
               key={game.id}
               game={game}
-              index={index}
+              index={GAME_PROJECTS.indexOf(game)}
               isOpen={selectedGame?.id === game.id}
               onSelect={(g) => setSelectedGame(g)}
             />

@@ -62,7 +62,7 @@ export function GameCard({ game, index = 0, isOpen = false, onSelect }: GameCard
           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/40 backdrop-blur-[2px]">
             <div className="px-3 py-1.5 rounded-full bg-purple-600/90 text-white font-mono text-xs flex items-center gap-1.5 shadow-lg shadow-purple-600/40 border border-purple-400/30">
               <Maximize2 className="w-3.5 h-3.5" />
-              <span>Open Dossier ⟲</span>
+              <span>View project</span>
             </div>
           </div>
 

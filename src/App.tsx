@@ -18,12 +18,10 @@ import { ArtSection } from './components/ArtSection';
 import { SportsSection } from './components/SportsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { GlobalConstellationCanvas } from './components/GlobalConstellationCanvas';
 import { ResumeModal } from './components/ResumeModal';
 import { ArrowUp } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { CommandPalette } from './components/CommandPalette';
-import { startBackgroundAssetPreloading } from './utils/assetPreloader';
 
 export default function App() {
   const { activeSection, scrollToSection } = useThemeObserver();
@@ -31,9 +29,6 @@ export default function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   useEffect(() => {
-    // Start idle preloading for all media assets so they load seamlessly as user scrolls
-    startBackgroundAssetPreloading(600);
-
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 350);
     };
@@ -44,10 +39,6 @@ export default function App() {
 
   return (
     <div id="app-root" className="min-h-screen theme-canvas relative selection:bg-orange-500/20 selection:text-orange-500 overflow-x-clip">
-      {/* Global Interactive Constellation Canvas (Adapts color & curvature across all themes) */}
-      <GlobalConstellationCanvas activeSection={activeSection} />
-
-      {/* Dynamic Navigation Bar */}
       <Navbar
         activeSection={activeSection}
         onNavigate={scrollToSection}
@@ -56,30 +47,12 @@ export default function App() {
 
       {/* Main Sections */}
       <main className="relative z-10 overflow-x-clip">
-        {/* 1. Home / Hero Section */}
-        <HeroSection
-          onNavigate={scrollToSection}
-          onOpenResume={() => setIsResumeOpen(true)}
-        />
-
-        {/* 1.5. Interactive 3D Discipline Showcase Section */}
-        <DisciplineShowcaseSection
-          onNavigate={scrollToSection}
-        />
-
-        {/* 2. Technical & Software Engineering Section */}
-        <RustCodeExplorer />
-
-        {/* 3. Game Development Section */}
+        <HeroSection onNavigate={scrollToSection} />
         <GameSection />
-
-        {/* 4. Art Gallery Section */}
         <ArtSection />
-
-        {/* 5. Personal Life & Sports Section */}
+        <RustCodeExplorer />
         <SportsSection />
-
-        {/* 6. Contact Section */}
+        <DisciplineShowcaseSection onNavigate={scrollToSection} />
         <ContactSection
           onOpenResume={() => setIsResumeOpen(true)}
         />

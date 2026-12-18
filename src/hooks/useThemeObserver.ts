@@ -10,7 +10,7 @@ export const SECTION_THEMES: Record<SectionId, { class: string; label: string; a
   contact: { class: 'theme-contact', label: 'Connect', accent: '#ff5722', dark: true },
 };
 
-const SECTIONS: SectionId[] = ['hero', 'engineering', 'gamedev', 'art', 'sports', 'contact'];
+const SECTIONS: SectionId[] = ['hero', 'gamedev', 'art', 'engineering', 'sports', 'contact'];
 
 // Focus trigger line: ~40% down the viewport for natural reading-flow alignment
 const TRIGGER_PERCENT = 0.40;
@@ -236,7 +236,7 @@ export function useThemeObserver() {
       return;
     }
 
-    const navOffset = 64;
+    const navOffset = document.getElementById('main-navbar')?.offsetHeight ?? 76;
     const currentScroll = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
     const top = el.getBoundingClientRect().top + currentScroll - navOffset;
     const docHeight = Math.max(
@@ -248,7 +248,7 @@ export function useThemeObserver() {
     const maxScroll = Math.max(0, docHeight - window.innerHeight);
     const targetY = Math.min(Math.max(0, top), maxScroll);
 
-    window.scrollTo({ top: targetY, behavior: 'smooth' });
+    window.scrollTo({ top: targetY, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 
     // Release the lock only once the page has actually settled at the target —
     // this scales dynamically with scroll distance rather than an arbitrary timer guess.

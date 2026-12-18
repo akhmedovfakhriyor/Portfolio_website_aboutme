@@ -1,47 +1,30 @@
 import { useRef } from 'react';
 import { SPORTS_DATA } from '../data/portfolioData';
-import { motion, useTransform } from 'motion/react';
-import { useSectionMotion } from '../hooks/useSectionMotion';
+import { motion } from 'motion/react';
 import { RubiksCubeWidget } from './RubiksCubeWidget';
 import { Activity, Trophy, Timer } from 'lucide-react';
 
 export function SportsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
-  const { sectionY, sectionScale, sectionOpacity, scrollYProgress } = useSectionMotion(sectionRef, {
-    titleRef,
-  });
-
-  // Differential parallax depth with solid visibility
-  const bgY = useTransform(scrollYProgress, [0, 1], [-90, 90]);
-  const headerY = useTransform(scrollYProgress, [0, 1], [0, 0]);
-  const runnerY = useTransform(scrollYProgress, [0, 1], [0, 0]);
-  const sportsGridY = useTransform(scrollYProgress, [0, 1], [0, 0]);
-  const quoteY = useTransform(scrollYProgress, [0, 1], [0, 0]);
 
   const running = SPORTS_DATA.running;
 
   return (
-    <section id="sports" style={{ paddingTop: '0px', paddingLeft: '0px', paddingBottom: '66px' }} className="relative min-h-screen flex flex-col justify-center theme-canvas overflow-x-clip" ref={sectionRef}>
-      {/* Background Soft Sky Blue Radial Glow with Parallax (hardware-accelerated, zero blur raster cost) */}
-      <motion.div
-        style={{ y: bgY }}
-        className="absolute top-1/3 right-10 w-[550px] h-[550px] bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.14)_0%,rgba(14,165,233,0.03)_50%,transparent_75%)] rounded-full pointer-events-none -z-10 will-change-transform transform-gpu"
-      />
+    <section id="sports" className="relative min-h-screen flex flex-col justify-center theme-canvas overflow-x-clip" ref={sectionRef}>
 
       <motion.div
-        style={{ scale: sectionScale, opacity: sectionOpacity, y: sectionY }}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full will-change-transform transform-gpu"
       >
         {/* Section Header */}
-        <motion.div ref={titleRef} style={{ y: headerY }} className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <motion.div ref={titleRef} className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold theme-badge mb-3">
               <Activity className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
-              <span>Discipline 04 // Athletics, Endurance & Rhythm</span>
+              <span>04 / Life</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight theme-text-primary">
-              Discipline & Mental Fortitude
+              Athletics & interests
             </h2>
             <p className="mt-3 text-sm sm:text-base theme-text-secondary max-w-2xl leading-relaxed">
               Distance running, competitive sports, and speedcubing.
@@ -57,7 +40,7 @@ export function SportsSection() {
         </motion.div>
 
         {/* Runner Banner */}
-        <motion.div style={{ y: runnerY }} className="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-sky-700 via-sky-800 to-slate-900 text-white shadow-xl overflow-hidden mb-12 border border-sky-500/20">
+        <motion.div className="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-sky-700 via-sky-800 to-slate-900 text-white shadow-xl overflow-hidden mb-12 border border-sky-500/20">
           <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-white/5 skew-x-12 pointer-events-none" />
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -91,7 +74,7 @@ export function SportsSection() {
         </motion.div>
 
         {/* Distance & Tempo Records + Speedcubing Grid */}
-        <motion.div style={{ y: sportsGridY }}>
+        <motion.div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch mb-14">
             {/* Best Results: Distance & Tempo Tab */}
             <div
@@ -182,7 +165,6 @@ export function SportsSection() {
 
         {/* Philosophy Quote Container */}
         <motion.div
-          style={{ y: quoteY }}
           className="mt-12 p-8 sm:p-10 rounded-3xl border theme-border theme-card shadow-sm bg-gradient-to-br from-sky-500/5 to-indigo-500/5 dark:from-sky-500/10 dark:to-indigo-500/5 text-center transition-colors duration-500"
         >
           <p className="max-w-3xl mx-auto text-xl sm:text-2xl md:text-3xl font-extrabold theme-text-primary tracking-tight leading-snug">

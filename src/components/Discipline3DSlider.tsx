@@ -1,3 +1,4 @@
+import { PERSONAL_INFO } from '../data/portfolioData';
 import React, { useState, useEffect, useRef, PointerEvent } from 'react';
 import * as THREE from 'three';
 import { motion, AnimatePresence } from 'motion/react';
@@ -30,6 +31,7 @@ interface DisciplineItem {
   title: string;
   subtitle: string;
   tag: string;
+  role: string;
   icon: typeof Terminal;
   color: string;
   stat: string;
@@ -40,6 +42,7 @@ interface DisciplineItem {
 const DISCIPLINE_ITEMS: DisciplineItem[] = [
   {
     id: 'engineering',
+    role: PERSONAL_INFO.titles[1],
     title: 'Systems & Software',
     subtitle: 'Rust & High-Performance Architecture',
     tag: 'Rust / Systems',
@@ -51,6 +54,7 @@ const DISCIPLINE_ITEMS: DisciplineItem[] = [
   },
   {
     id: 'gamedev',
+    role: PERSONAL_INFO.titles[0],
     title: 'Game Development',
     subtitle: 'Unity 2023, Unity 6 & Unreal',
     tag: 'Unreal / Bevy',
@@ -62,6 +66,7 @@ const DISCIPLINE_ITEMS: DisciplineItem[] = [
   },
   {
     id: 'art',
+    role: PERSONAL_INFO.titles[2],
     title: '3D & Visual Atelier',
     subtitle: 'Hard-Surface Assets & Concept Art',
     tag: 'Blender / ZBrush',
@@ -73,6 +78,7 @@ const DISCIPLINE_ITEMS: DisciplineItem[] = [
   },
   {
     id: 'sports',
+    role: PERSONAL_INFO.titles[3],
     title: 'Athletics & Endurance',
     subtitle: 'Football & Speedcubing',
     tag: 'Athletics / CFOP',
@@ -155,7 +161,9 @@ export function Discipline3DSlider({ onNavigate, headerRef }: Discipline3DSlider
     camera.lookAt(0, 0.90, 0);
     cameraRef.current = camera;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const canvas = document.createElement('canvas');
+    if (!canvas.getContext('webgl2', { antialias: true, alpha: true })) return;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -523,7 +531,7 @@ export function Discipline3DSlider({ onNavigate, headerRef }: Discipline3DSlider
             </h2>
 
             <p className="text-xs sm:text-sm theme-text-secondary mt-1 font-mono max-w-md">
-              {currentItem.subtitle}
+              {currentItem.role} · {currentItem.subtitle}
             </p>
           </motion.div>
         </AnimatePresence>

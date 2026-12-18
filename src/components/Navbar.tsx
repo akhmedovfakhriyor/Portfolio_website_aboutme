@@ -1,172 +1,36 @@
-import { useState, useEffect } from 'react';
-import { SectionId, ColorMode } from '../types';
-import { SECTION_THEMES } from '../hooks/useThemeObserver';
-import { PERSONAL_INFO } from '../data/portfolioData';
-import { Terminal, Gamepad2, Palette, Activity, Send, Menu, X, Compass } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { SectionId } from '../types';
+
+const links: [SectionId, string][] = [
+  ['hero','Overview'], ['gamedev','Games'], ['art','Art gallery'],
+  ['engineering','Code'], ['sports','Life'], ['contact','Contact']
+];
 
 interface NavbarProps {
   activeSection: SectionId;
   onNavigate: (section: SectionId) => void;
-  colorMode?: ColorMode;
-  onToggleColorMode?: () => void;
-  onOpenResume?: () => void;
+  onOpenResume: () => void;
 }
 
-export function Navbar({ activeSection, onNavigate, onOpenResume }: NavbarProps) {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navItems: { id: SectionId; label: string; icon: any }[] = [
-    { id: 'hero', label: 'Home', icon: Compass },
-    { id: 'engineering', label: 'Systems & Code', icon: Terminal },
-    { id: 'gamedev', label: 'Game Dev', icon: Gamepad2 },
-    { id: 'art', label: 'Art Gallery', icon: Palette },
-    { id: 'sports', label: 'Athletics & Life', icon: Activity },
-    { id: 'contact', label: 'Contact', icon: Send },
-  ];
-
-  const currentTheme = SECTION_THEMES[activeSection];
-  const isLightAccent = currentTheme.accent === '#2dd4bf';
-
-  return (
-    <header
-      id="main-navbar"
-      className={`fixed top-0 left-0 right-0 z-50 py-3.5 border-b transition-[background-color,border-color,box-shadow] duration-300 ease-out ${
-        scrolled
-          ? 'backdrop-blur-xl theme-border shadow-md'
-          : 'border-transparent bg-transparent'
-      }`}
-      style={{
-        backgroundColor: scrolled ? 'var(--nav-bg)' : 'transparent',
-      }}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-6">
-          {/* Brand Logo & Current Discipline Tag */}
-          <button
-            id="brand-logo-btn"
-            onClick={() => onNavigate('hero')}
-            className="group flex items-center gap-3 text-left focus:outline-none cursor-pointer shrink-0"
-          >
-            <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-lg transition-[background-color,color,transform] group-hover:scale-105 duration-[800ms] ease-out ${
-                isLightAccent ? 'text-slate-950 font-bold' : 'text-white'
-              }`}
-              style={{ backgroundColor: currentTheme.accent }}
-            >
-              <span className="font-mono text-base font-bold">
-                {PERSONAL_INFO.name.split(' ').filter(Boolean).map(n => n[0]).join('').slice(0, 2).toUpperCase()}
-              </span>
-            </div>
-            <div className="hidden sm:block">
-              <div className="font-extrabold text-base tracking-tight leading-none theme-text-primary">
-                {PERSONAL_INFO.name}
-              </div>
-              <div className="text-xs font-mono theme-text-muted mt-1 flex items-center gap-1.5">
-                <span className="inline-block w-2 h-2 rounded-full transition-colors duration-250" style={{ backgroundColor: currentTheme.accent }} />
-                <span className="transition-colors duration-200">{currentTheme.label}</span>
-              </div>
-            </div>
-          </button>
-
-          {/* Desktop Navigation Pill Dock (Shifted to Right) */}
-          <div className="flex items-center justify-end">
-            <nav
-              id="desktop-nav-dock"
-              className="hidden md:flex items-stretch gap-1.5 p-1.5 rounded-full border theme-border shadow-sm backdrop-blur-md transition-colors duration-250 overflow-hidden"
-              style={{ backgroundColor: 'var(--surface-card)' }}
-            >
-              {navItems.map((item) => {
-                const isActive = activeSection === item.id;
-                const Icon = item.icon;
-                return (
-                  <button
-                    key={item.id}
-                    id={`nav-link-${item.id}`}
-                    onClick={() => onNavigate(item.id)}
-                    className={`relative flex items-center justify-center gap-2 px-3.5 py-2 lg:px-4 rounded-full text-xs font-semibold tracking-wide transition-[background-color,color,box-shadow] duration-[800ms] ease-out cursor-pointer ${
-                      isActive
-                        ? isLightAccent
-                          ? 'text-slate-950 font-bold shadow-sm'
-                          : 'text-white shadow-md'
-                        : 'theme-text-secondary hover:theme-text-primary hover:bg-black/5 dark:hover:bg-white/5'
-                    }`}
-                    style={{
-                      backgroundColor: isActive ? currentTheme.accent : 'transparent',
-                    }}
-                    title={item.label}
-                  >
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span className="hidden lg:block xl:whitespace-nowrap leading-[1.1] text-left">
-                      {item.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </nav>
-
-            {/* Mobile Menu Hamburger */}
-            <div className="flex md:hidden items-center">
-              <button
-                id="mobile-menu-toggle-btn"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2.5 rounded-xl border theme-border theme-card focus:outline-none cursor-pointer"
-                aria-label="Toggle Navigation Menu"
-              >
-                {mobileMenuOpen ? (
-                  <X className="w-5 h-5 theme-text-primary" />
-                ) : (
-                  <Menu className="w-5 h-5 theme-text-primary" />
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div
-          id="mobile-menu-drawer"
-          className="md:hidden px-4 pt-3 pb-5 mt-2 border-b theme-border theme-card shadow-2xl space-y-2 transition-all duration-300"
-        >
-          {navItems.map((item) => {
-            const isActive = activeSection === item.id;
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                id={`mobile-nav-link-${item.id}`}
-                onClick={() => {
-                  onNavigate(item.id);
-                  setMobileMenuOpen(false);
-                }}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${
-                  isActive
-                    ? isLightAccent
-                      ? 'text-slate-950 font-bold shadow-sm'
-                      : 'text-white shadow-md'
-                    : 'theme-text-primary hover:bg-black/5 dark:hover:bg-white/5'
-                }`}
-                style={{
-                  backgroundColor: isActive ? currentTheme.accent : 'transparent',
-                }}
-              >
-                <Icon className="w-4 h-4" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </header>
-  );
+export function Navbar({activeSection, onNavigate, onOpenResume}: NavbarProps) {
+  const [open, setOpen] = useState(false);
+  function go(id: SectionId) {
+    setOpen(false);
+    onNavigate(id);
+  }
+  return <header id="main-navbar" onKeyDown={e => { if(e.key === 'Escape') setOpen(false) }}>
+    <div className="wrap nav-inner">
+      <button className="signature" onClick={() => go('hero')} aria-label="Fakhriyor Akhmedov home">
+        <svg width="39" height="34" viewBox="0 0 46 38" fill="currentColor" aria-hidden="true">
+          <path d="M0 35 11 3h20l-4 6H16l-2 6h9l-4 6h-7L7 35zm12 0L33 3h5l7 32h-7l-1-6H26l4-6h6l-2-10-14 22z"/>
+        </svg>
+      </button>
+      <nav id="sections" className={open ? 'expanded' : ''}>
+        {links.map(([id,label]) => <button key={id} aria-current={activeSection === id ? 'location' : undefined} onClick={() => go(id)}>{label}</button>)}
+      </nav>
+      <button className="resume-link" onClick={() => {setOpen(false);onOpenResume()}}>Résumé <ArrowUpRight size={16}/></button>
+      <button className="menu-btn" aria-label="Toggle navigation" aria-expanded={open} aria-controls="sections" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
+    </div>
+  </header>
 }

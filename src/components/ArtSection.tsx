@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, useTransform } from 'motion/react';
-import { useSectionMotion } from '../hooks/useSectionMotion';
+import { motion } from 'motion/react';
 import { ARTWORKS } from '../data/portfolioData';
 import { Artwork } from '../types';
 import { ArtworkLightbox } from './ArtworkLightbox';
@@ -49,15 +48,7 @@ function parseYearToDate(yearStr: string): number {
 export function ArtSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
-  const { sectionY, sectionScale, sectionOpacity, scrollYProgress } = useSectionMotion(sectionRef, {
-    titleRef,
-  });
 
-  // Differential parallax depth
-  const bgY = useTransform(scrollYProgress, [0, 1], [-90, 90]);
-  const headerY = useTransform(scrollYProgress, [0, 1], [0, 0]);
-  const galleryY = useTransform(scrollYProgress, [0, 1], [0, 0]);
-  
   const [activeTab, setActiveTab] = useState<string>('All');
   const [selectedArtwork, setSelectedArtwork] = useState<Artwork | null>(null);
   const [userSelectedMode, setUserSelectedMode] = useState<boolean>(false);
@@ -92,26 +83,20 @@ export function ArtSection() {
     : sortedArtworks.filter((art) => art.category === activeTab);
 
   return (
-    <section id="art" style={{ paddingTop: '0px', paddingBottom: '66px', paddingLeft: '0px' }} className="relative min-h-screen flex flex-col justify-center theme-canvas overflow-x-clip" ref={sectionRef}>
-      {/* Ambient Radial Glow with Aquamarine Seafoam and Parallax (hardware-accelerated, zero blur raster cost) */}
-      <motion.div
-        style={{ y: bgY }}
-        className="absolute top-1/4 right-1/4 w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,rgba(45,212,191,0.16)_0%,rgba(20,184,166,0.04)_50%,transparent_75%)] rounded-full pointer-events-none -z-10 will-change-transform transform-gpu"
-      />
+    <section id="art" className="relative min-h-screen flex flex-col justify-center theme-canvas overflow-x-clip" ref={sectionRef}>
 
       <motion.div
-        style={{ scale: sectionScale, opacity: sectionOpacity, y: sectionY }}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full will-change-transform transform-gpu"
       >
         {/* Section Header with In-Line Filter Pills */}
-        <motion.div ref={titleRef} style={{ y: headerY }} className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-6">
+        <motion.div ref={titleRef} className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-6">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold theme-badge mb-3">
               <Palette className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
-              <span>Discipline 03 // 3D & Visual Atelier</span>
+              <span>02 / Illustration & 3D</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight theme-text-primary">
-              Form, Lighting & Hard-Surface Aesthetics
+              Art gallery
             </h2>
             <p className="mt-3 text-sm sm:text-base theme-text-secondary leading-relaxed">
               3D modeling, hard-surface assets, and digital artwork created with Blender.
@@ -123,11 +108,12 @@ export function ArtSection() {
             {categories.map((cat) => (
               <button
                 key={cat}
+                aria-pressed={activeTab === cat}
                 id={`art-tab-${cat.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
                 onClick={() => setActiveTab(cat)}
                 className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   activeTab === cat
-                    ? 'bg-[#2dd4bf] text-slate-950 font-bold shadow-md shadow-teal-400/25'
+                    ? 'bg-[var(--gold)] text-slate-950 font-bold shadow-md shadow-teal-400/25'
                     : 'border theme-border theme-card theme-text-secondary hover:theme-text-primary'
                 }`}
               >
@@ -138,14 +124,14 @@ export function ArtSection() {
         </motion.div>
 
         {/* Curated Gallery Grid */}
-        <motion.div style={{ y: galleryY }}>
+        <motion.div>
         <div className="mb-4 sm:mb-6 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <h3 className="text-lg sm:text-xl font-bold theme-text-primary">
               Curated Visual Works ({filteredArtworks.length})
             </h3>
             <span className="hidden sm:inline text-xs font-mono theme-text-muted">
-              • Click to inspect in high-res lightbox
+              Select a card to view the full artwork
             </span>
           </div>
 
@@ -161,7 +147,7 @@ export function ArtSection() {
               aria-label="Grid View"
               className={`px-2.5 py-1 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
                 columnMode === 'compact'
-                  ? 'bg-[#2dd4bf] text-slate-950 font-bold shadow-sm'
+                  ? 'bg-[var(--gold)] text-slate-950 font-bold shadow-sm'
                   : 'theme-text-muted hover:theme-text-primary'
               }`}
             >
@@ -178,7 +164,7 @@ export function ArtSection() {
               aria-label="List View"
               className={`px-2.5 py-1 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
                 columnMode === 'single'
-                  ? 'bg-[#2dd4bf] text-slate-950 font-bold shadow-sm'
+                  ? 'bg-[var(--gold)] text-slate-950 font-bold shadow-sm'
                   : 'theme-text-muted hover:theme-text-primary'
               }`}
             >
@@ -191,7 +177,7 @@ export function ArtSection() {
         {columnMode === 'compact' ? (
           /* Multi-column Visual Grid (2 cols mobile, 3 cols tablet, 4 cols PC/widescreen) */
           <div className="columns-2 sm:columns-2 md:columns-3 lg:columns-3 xl:columns-4 gap-3 sm:gap-6">
-            {filteredArtworks.map((art, index) => {
+            {filteredArtworks.map((art) => {
               const rarityLabel = art.model3d
                 ? '3D GOLD SPEC'
                 : art.rarity === 'gold'
@@ -209,7 +195,7 @@ export function ArtSection() {
                   key={art.id}
                   id={`art-${art.id}`}
                   discipline="art"
-                  seriesNumber={String(index + 1).padStart(2, '0')}
+                  seriesNumber={String(ARTWORKS.indexOf(art) + 1).padStart(2, '0')}
                   editionYear={art.year}
                   rarityTier={art.rarity}
                   rarity={rarityLabel}
@@ -234,7 +220,7 @@ export function ArtSection() {
                     {/* Top Badge (Only for 3D) */}
                     {art.model3d && (
                       <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 z-10">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#2dd4bf] text-slate-950 font-bold shadow-sm">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[var(--gold)] text-slate-950 font-bold shadow-sm">
                           3D
                         </span>
                       </div>
@@ -251,7 +237,7 @@ export function ArtSection() {
                     <div className="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                       <div className="px-3 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-white font-mono text-xs flex items-center gap-1.5 shadow-lg border border-teal-400/30">
                         <ZoomIn className="w-3.5 h-3.5 text-teal-400" />
-                        <span>Inspect Lightbox ⟲</span>
+                        <span>View artwork</span>
                       </div>
                     </div>
                   </div>
@@ -286,7 +272,7 @@ export function ArtSection() {
         ) : (
           /* Detailed Rows / List View (Horizontal showcase cards on PC, spacious stack on mobile) */
           <div className="flex flex-col gap-4 sm:gap-6 max-w-5xl mx-auto">
-            {filteredArtworks.map((art, index) => {
+            {filteredArtworks.map((art) => {
               const rarityLabel = art.model3d
                 ? '3D GOLD SPEC'
                 : art.rarity === 'gold'
@@ -304,7 +290,7 @@ export function ArtSection() {
                   key={art.id}
                   id={`artwork-row-${art.id}`}
                   discipline="art"
-                  seriesNumber={String(index + 1).padStart(2, '0')}
+                  seriesNumber={String(ARTWORKS.indexOf(art) + 1).padStart(2, '0')}
                   editionYear={art.year}
                   rarityTier={art.rarity}
                   rarity={rarityLabel}
@@ -329,7 +315,7 @@ export function ArtSection() {
                     {/* Top Badge (Only for 3D) */}
                     {art.model3d && (
                       <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 flex items-center gap-1.5 z-10">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#2dd4bf] text-slate-950 font-bold shadow-sm">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[var(--gold)] text-slate-950 font-bold shadow-sm">
                           3D Interactive
                         </span>
                       </div>

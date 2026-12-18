@@ -272,6 +272,15 @@ export function CollectibleCardFrame({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      role="button"
+      tabIndex={0}
+      aria-label={title}
+      onKeyDown={event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          handleClick();
+        }
+      }}
       onClick={handleClick}
       className={`relative cursor-pointer select-none [perspective:1400px] ${className}`}
       style={{

@@ -1,5 +1,4 @@
 import { SectionId } from '../types';
-import { SECTION_THEMES } from '../hooks/useThemeObserver';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface FooterProps {
@@ -8,8 +7,7 @@ interface FooterProps {
   onOpenResume?: () => void;
 }
 
-export function Footer({ activeSection, onOpenResume }: FooterProps) {
-  const currentTheme = SECTION_THEMES[activeSection];
+export function Footer({ onOpenResume }: FooterProps) {
 
   const initials = PERSONAL_INFO.name
     .split(' ')
@@ -30,8 +28,8 @@ export function Footer({ activeSection, onOpenResume }: FooterProps) {
           <div className="text-center md:text-left shrink-0">
             <div className="flex items-center justify-center md:justify-start gap-2">
               <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-mono font-bold text-xs shadow"
-                style={{ backgroundColor: currentTheme.accent }}
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-black font-mono font-bold text-xs shadow"
+                style={{ backgroundColor: 'var(--gold)' }}
               >
                 {initials}
               </div>

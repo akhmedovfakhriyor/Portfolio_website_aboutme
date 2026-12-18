@@ -1,6 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { motion, useTransform } from 'motion/react';
-import { useSectionMotion } from '../hooks/useSectionMotion';
+import { motion } from 'motion/react';
 import { RUST_PROJECT_CODE, PERSONAL_INFO, TECH_STACK } from '../data/portfolioData';
 import { 
   FileCode, 
@@ -25,16 +24,7 @@ import {
 export function RustCodeExplorer() {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
-  const { sectionY, sectionScale, sectionOpacity, scrollYProgress } = useSectionMotion(sectionRef, {
-    titleRef,
-  });
 
-  // Atmospheric background parallax & internal foreground offsets
-  const bgY = useTransform(scrollYProgress, [0, 1], [-90, 90]);
-  const headerY = useTransform(scrollYProgress, [0, 1], [0, 0]);
-  const ideCardY = useTransform(scrollYProgress, [0, 1], [0, 0]);
-  const techGridY = useTransform(scrollYProgress, [0, 1], [0, 0]);
-  
   const [activeFile, setActiveFile] = useState<keyof typeof RUST_PROJECT_CODE>('src/main.rs');
   const [copied, setCopied] = useState(false);
   const [isRunningBench, setIsRunningBench] = useState(false);
@@ -83,26 +73,20 @@ export function RustCodeExplorer() {
     : TECH_STACK.filter((t) => t.category === selectedTechCategory);
 
   return (
-    <section id="engineering" style={{ paddingTop: '66px', paddingLeft: '0px', paddingBottom: '66px' }} className="relative min-h-screen flex flex-col justify-center theme-canvas overflow-x-clip" ref={sectionRef}>
-      {/* Background Section Glow Accent with Parallax (hardware-accelerated, zero blur raster cost) */}
-      <motion.div
-        style={{ y: bgY }}
-        className="absolute top-10 right-10 w-[500px] h-[500px] bg-[radial-gradient(circle_at_center,rgba(234,88,12,0.14)_0%,rgba(234,88,12,0.03)_50%,transparent_75%)] rounded-full pointer-events-none -z-10 will-change-transform transform-gpu"
-      />
+    <section id="engineering" className="relative min-h-screen flex flex-col justify-center theme-canvas overflow-x-clip" ref={sectionRef}>
 
       <motion.div
-        style={{ scale: sectionScale, opacity: sectionOpacity, y: sectionY }}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full will-change-transform transform-gpu"
       >
         {/* Section Header */}
-        <motion.div ref={titleRef} style={{ y: headerY }} className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <motion.div ref={titleRef} className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold theme-badge mb-3">
               <Cpu className="w-3.5 h-3.5 text-orange-500" />
-              <span>Discipline 01 // Systems & Software</span>
+              <span>03 / Systems & software</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight theme-text-primary">
-              High-Concurrency Systems & Compilers
+              Systems engineering
             </h2>
             <p className="mt-3 text-sm sm:text-base theme-text-secondary max-w-2xl leading-relaxed">
               Writing memory-safe, lock-free, zero-cost abstractions in Rust. Architected for microsecond latencies and predictable hardware cache locality.
@@ -113,7 +97,6 @@ export function RustCodeExplorer() {
         {/* Workstation Console Card */}
         <div className="w-full mb-12 py-1">
           <motion.div 
-            style={{ y: ideCardY }} 
             className="relative rounded-2xl border border-slate-800/90 bg-slate-950 text-slate-100 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85),0_0_30px_-10px_rgba(234,88,12,0.15)] transition-shadow duration-300"
           >
             {/* Editor Top Bar */}
@@ -356,7 +339,7 @@ export function RustCodeExplorer() {
         </div>
 
         {/* Tech Stack Tags with Category Filters */}
-        <motion.div style={{ y: techGridY }}>
+        <motion.div>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-3">
             <div>
               <h3 className="text-xl font-bold theme-text-primary">Core Technical Repertoire</h3>
