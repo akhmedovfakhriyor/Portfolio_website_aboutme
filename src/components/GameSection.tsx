@@ -1,10 +1,10 @@
+import { CollectionCount } from './Collection';
 import { useState, useRef } from 'react';
 import { motion } from 'motion/react';
 import { GAME_PROJECTS } from '../data/portfolioData';
 import { GameProject } from '../types';
 import { GameCard } from './GameCard';
 import { GameModal } from './GameModal';
-import { Gamepad2, Sparkles, Layers, Terminal, MonitorPlay } from 'lucide-react';
 
 export function GameSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -27,19 +27,10 @@ export function GameSection() {
       >
         {/* Section Header */}
         <motion.div ref={titleRef} className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold theme-badge mb-3">
-              <Gamepad2 className="w-3.5 h-3.5 text-purple-400" />
-              <span>01 / Game development</span>
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight theme-text-primary">
-              Game projects
-            </h2>
-            <p className="mt-3 text-sm sm:text-base theme-text-secondary max-w-2xl leading-relaxed">
-              Gameplay mechanics, character controllers, and procedural animation built in Unity.
-            </p>
+          <div className="collection-heading">
+            <h2 className="theme-text-primary">Game projects</h2>
+            <CollectionCount works={GAME_PROJECTS}/>
           </div>
-
           {/* Engine Filter Pills */}
           <div className="flex flex-wrap items-center gap-1.5">
             {engines.map((eng) => (
@@ -60,39 +51,8 @@ export function GameSection() {
           </div>
         </motion.div>
 
-        {/* Feature Highlights Row */}
-        <motion.div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-          <div className="p-4 rounded-2xl border theme-border theme-card flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
-              <MonitorPlay className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-xs font-mono theme-text-muted">Procedural Animation</div>
-              <div className="text-sm font-bold theme-text-primary">Inverse Kinematics & Locomotion</div>
-            </div>
-          </div>
-          <div className="p-4 rounded-2xl border theme-border theme-card flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center shrink-0">
-              <Layers className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-xs font-mono theme-text-muted">Custom Rendering</div>
-              <div className="text-sm font-bold theme-text-primary">Pixel-Perfect Tracking & Shaders</div>
-            </div>
-          </div>
-          <div className="p-4 rounded-2xl border theme-border theme-card flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
-              <Terminal className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-xs font-mono theme-text-muted">Game Mechanics</div>
-              <div className="text-sm font-bold theme-text-primary">Spatial Puzzles & Physics</div>
-            </div>
-          </div>
-        </motion.div>
-
         {/* Games Grid */}
-        <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+        <motion.div className="game-shelf grid grid-cols-1 md:grid-cols-2 gap-8">
           {filteredGames.map((game) => (
             <GameCard
               key={game.id}

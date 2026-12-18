@@ -22,7 +22,7 @@ export function ContactSection({onOpenResume}: {onOpenResume: () => void}) {
   return <section id="contact">
     <div className="wrap grid lg:grid-cols-2 gap-12">
       <div>
-        <div className="eyebrow">05 / Contact</div>
+        <div className="eyebrow">Contact</div>
         <h2 className="theme-text-primary my-5">Get in touch</h2>
         <p className="theme-text-secondary max-w-md leading-7">
           I’m open to junior game development roles, remote contracts and full-time opportunities worldwide.

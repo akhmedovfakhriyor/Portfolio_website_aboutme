@@ -207,7 +207,7 @@ section.theme-canvas {
   --gold:#edcb89;
   --line:#ffffff21;
   --paper:#f6f3ea;
-  --bg-canvas:#101112;
+  --bg-canvas:#080f20;
   --bg-secondary:#141516;
   --surface-card:#191b1d;
   --surface-card-hover:#202225;
@@ -220,7 +220,7 @@ section.theme-canvas {
   --accent-primary:var(--gold);
   --accent-secondary:#f9dfae;
   --accent-glow:#edcb8924;
-  --nav-bg:#101112ed;
+  --nav-bg:#080f20bf;
   --badge-bg:transparent;
   --badge-text:var(--gold);
 }
@@ -247,7 +247,25 @@ button, a {cursor:pointer}
 .menu-btn {display:none}
 #hero {
   padding-top:76px;
-  background:radial-gradient(ellipse 45% 75% at 73% 49%,#98826722,transparent);
+  position:relative;isolation:isolate;
+}
+.valley, #hero::before {
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+.valley {z-index:-2;image-rendering:pixelated}
+#hero::before {
+  content:'';z-index:-1;
+  background:linear-gradient(to top,#080f20,transparent 16%),linear-gradient(90deg,#060d20de 0%,#070f23bc 28%,transparent 56%);
+}
+.intro-copy {text-shadow:0 2px 18px #05091e}
+.intro-copy p,.intro-copy .profiles {color:#e1e6f2}
+#app-root {background:radial-gradient(ellipse at 85% 30%,#192745,transparent 55%),#080f20;background-attachment:fixed}
+@media(max-width:800px) {
+  #hero::before {background:linear-gradient(to top,#080f20,transparent 17%,#07122ca8 54%,#07112b44),linear-gradient(90deg,#080f2066,transparent)}
+}
+@media(min-width:801px) {
+  .game-shelf > div:nth-child(even) {transform:translateY(46px)}
+  .game-shelf {padding-bottom:46px}
 }
 .intro {display:grid;grid-template-columns:48% 52%;align-items:center;padding:clamp(70px,7vw,108px) 0}
 .eyebrow, .theme-badge, .caption small, .edition, .deck-nav span {
@@ -271,11 +289,6 @@ button, a {cursor:pointer}
 .profiles span {padding-left:18px;border-left:1px solid #ffffff38}
 .showcase {position:relative;min-width:0;container-type:inline-size}
 .fan {height:75cqw;position:relative;display:grid;place-items:center;isolation:isolate}
-.fan::before, .fan::after {
-  content:'';position:absolute;width:87%;aspect-ratio:1;border-radius:100%;
-  border:1px solid #ebcc8e21;pointer-events:none;z-index:-1
-}
-.fan::after {width:99%;border-style:dashed;opacity:.65}
 .folio-card {
   position:absolute;width:45%;aspect-ratio:.682;border-radius:5%;
   background:#141514;box-shadow:0 25px 50px #0009,0 4px 14px #0006;
@@ -308,13 +321,13 @@ button, a {cursor:pointer}
 .deck-nav span {gap:12px}
 .deck-nav i {width:52px;height:1px;background:#edcb8975}
 main > section:not(#hero) {
-  min-height:auto;padding:74px 0;border-top:1px solid var(--line)
+  min-height:auto;padding:60px 0
 }
 main > section > .max-w-7xl {width:min(88%,1216px);padding-inline:0}
 main > section > .absolute.pointer-events-none {display:none}
 main section .theme-badge {padding:0;margin-bottom:14px}
 main section .theme-badge svg {color:inherit}
-main section h2.theme-text-primary {font:500 clamp(36px,4vw,60px)/1.12 Georgia,serif;letter-spacing:-.045em}
+main section h2.theme-text-primary {font:500 clamp(36px,4vw,60px)/1.12 "Bodoni Moda Variable",Georgia,serif;letter-spacing:-.045em}
 main section button[aria-pressed=true] {background:var(--gold);color:#111;box-shadow:none}
 @media(max-width:940px){
   .signature {margin-right:0}
@@ -353,3 +366,11 @@ main section button[aria-pressed=true] {background:var(--gold);color:#111;box-sh
 .channel button svg {width:18px}
 .channel:hover, #portfolio-footer button, #portfolio-footer a:hover {color:var(--gold)}
 #portfolio-footer a {color:var(--text-secondary)}
+
+.collection-heading, .collection-count {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.collection-heading {column-gap:20px}
+.collection-count {color:var(--gold);font:12px monospace;letter-spacing:.02em}
+@media(max-width:800px){
+  .intro-copy p {color:#f3f5ff}
+  .collection-heading {justify-content:space-between}
+}

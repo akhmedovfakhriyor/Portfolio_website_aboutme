@@ -1,3 +1,4 @@
+import { useCollectOnOpen } from './Collection';
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'motion/react';
@@ -5,12 +6,20 @@ import { GameProject } from '../types';
 import { SmartImage } from './SmartImage';
 import { X, Layers, Sparkles, Shield, Flame, CheckCircle, ExternalLink, Github, Image as ImageIcon } from 'lucide-react';
 
+const techniques: Record<string,string> = {
+  'procedural-creatures': 'Procedural animation · Inverse kinematics & locomotion',
+  'pixel-perfect-weather': 'Custom rendering · Pixel-perfect tracking & shaders',
+  'umbra-arm': 'Procedural animation · Inverse kinematics',
+  'vae-mond': 'Game mechanics · Spatial puzzles & physics',
+};
+
 interface GameModalProps {
   game: GameProject | null;
   onClose: () => void;
 }
 
 export function GameModal({ game, onClose }: GameModalProps) {
+  useCollectOnOpen(game?.id);
   const [activeTab, setActiveTab] = useState<'overview' | 'process' | 'gallery'>('overview');
   const [expandedImage, setExpandedImage] = useState<string | null>(null);
   const [isClosing, setIsClosing] = useState(false);
@@ -215,6 +224,7 @@ export function GameModal({ game, onClose }: GameModalProps) {
             <div>
               <h4 className="text-base font-bold text-white mb-2">Narrative & Core Concept</h4>
               <p className="text-slate-300 text-sm leading-relaxed">{game.description}</p>
+              <p className="text-sm text-[var(--gold)] mt-3">{techniques[game.id]}</p>
             </div>
 
             <div>

@@ -9,6 +9,8 @@
  */
 
 import { useThemeObserver } from './hooks/useThemeObserver';
+import { GlobalConstellationCanvas } from './components/GlobalConstellationCanvas';
+import { CollectionProvider } from './components/Collection';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { DisciplineShowcaseSection } from './components/DisciplineShowcaseSection';
@@ -39,6 +41,7 @@ export default function App() {
 
   return (
     <div id="app-root" className="min-h-screen theme-canvas relative selection:bg-orange-500/20 selection:text-orange-500 overflow-x-clip">
+      <GlobalConstellationCanvas activeSection={activeSection}/>
       <Navbar
         activeSection={activeSection}
         onNavigate={scrollToSection}
@@ -46,6 +49,7 @@ export default function App() {
       />
 
       {/* Main Sections */}
+      <CollectionProvider>
       <main className="relative z-10 overflow-x-clip">
         <HeroSection onNavigate={scrollToSection} />
         <GameSection />
@@ -57,6 +61,7 @@ export default function App() {
           onOpenResume={() => setIsResumeOpen(true)}
         />
       </main>
+      </CollectionProvider>
 
       {/* Footer */}
       <Footer

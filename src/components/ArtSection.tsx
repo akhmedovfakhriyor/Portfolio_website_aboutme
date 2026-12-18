@@ -1,3 +1,4 @@
+import { CollectionCount } from './Collection';
 import { useState, useRef, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { ARTWORKS } from '../data/portfolioData';
@@ -5,7 +6,7 @@ import { Artwork } from '../types';
 import { ArtworkLightbox } from './ArtworkLightbox';
 import { SmartImage } from './SmartImage';
 import { CollectibleCardFrame } from './CollectibleCardFrame';
-import { Palette, ZoomIn, LayoutGrid, Rows } from 'lucide-react';
+import { ZoomIn, LayoutGrid, Rows } from 'lucide-react';
 
 function parseYearToDate(yearStr: string): number {
   const str = yearStr.trim();
@@ -89,20 +90,11 @@ export function ArtSection() {
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full will-change-transform transform-gpu"
       >
         {/* Section Header with In-Line Filter Pills */}
-        <motion.div ref={titleRef} className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-6">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold theme-badge mb-3">
-              <Palette className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
-              <span>02 / Illustration & 3D</span>
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight theme-text-primary">
-              Art gallery
-            </h2>
-            <p className="mt-3 text-sm sm:text-base theme-text-secondary leading-relaxed">
-              3D modeling, hard-surface assets, and digital artwork created with Blender.
-            </p>
+        <motion.div ref={titleRef} className="flex flex-col lg:flex-row lg:items-center lg:flex-wrap justify-between mb-8 gap-6">
+          <div className="collection-heading">
+            <h2 className="theme-text-primary">Art gallery</h2>
+            <CollectionCount works={ARTWORKS}/>
           </div>
-
           {/* Filterable Tabs: Wrap cleanly to second row if exceeding screen width */}
           <div className="flex flex-wrap items-center gap-2 max-w-full">
             {categories.map((cat) => (
@@ -121,22 +113,8 @@ export function ArtSection() {
               </button>
             ))}
           </div>
-        </motion.div>
-
-        {/* Curated Gallery Grid */}
-        <motion.div>
-        <div className="mb-4 sm:mb-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <h3 className="text-lg sm:text-xl font-bold theme-text-primary">
-              Curated Visual Works ({filteredArtworks.length})
-            </h3>
-            <span className="hidden sm:inline text-xs font-mono theme-text-muted">
-              Select a card to view the full artwork
-            </span>
-          </div>
-
           {/* Layout density toggle for mobile and responsive screens */}
-          <div className="flex items-center gap-1 p-1 rounded-xl border theme-border theme-card">
+          <div className="flex w-fit items-center gap-1 p-1 rounded-xl border theme-border theme-card">
             <button
               id="gallery-view-grid-btn"
               onClick={() => {
@@ -172,8 +150,8 @@ export function ArtSection() {
               <span className="hidden sm:inline">List</span>
             </button>
           </div>
-        </div>
-
+        </motion.div>
+        <motion.div>
         {columnMode === 'compact' ? (
           /* Multi-column Visual Grid (2 cols mobile, 3 cols tablet, 4 cols PC/widescreen) */
           <div className="columns-2 sm:columns-2 md:columns-3 lg:columns-3 xl:columns-4 gap-3 sm:gap-6">
@@ -288,7 +266,7 @@ export function ArtSection() {
               return (
                 <CollectibleCardFrame
                   key={art.id}
-                  id={`artwork-row-${art.id}`}
+                  id={`art-${art.id}`}
                   discipline="art"
                   seriesNumber={String(ARTWORKS.indexOf(art) + 1).padStart(2, '0')}
                   editionYear={art.year}

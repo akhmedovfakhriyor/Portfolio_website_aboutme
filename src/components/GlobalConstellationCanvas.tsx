@@ -39,8 +39,8 @@ interface ThemeVisualConfig {
 const THEME_VISUALS: Record<SectionId, ThemeVisualConfig> = {
   hero: {
     r: 255,
-    g: 87,
-    b: 34, // #ff5722
+    g: 211,
+    b: 144,
     curvature: 0.18, // Subtle organic fluid arcs
     curveFreq: 0.002,
     maxDistance: 135,
@@ -97,7 +97,7 @@ function GlobalConstellationCanvasComponent({ activeSection }: GlobalConstellati
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
@@ -379,7 +379,7 @@ function GlobalConstellationCanvasComponent({ activeSection }: GlobalConstellati
     <canvas
       ref={canvasRef}
       id="global-constellation-canvas"
-      className="fixed inset-0 w-full h-full pointer-events-none z-[1]"
+      className="fixed inset-0 w-full h-full pointer-events-none z-[11]"
       aria-hidden="true"
     />
   );

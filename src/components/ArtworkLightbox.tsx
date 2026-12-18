@@ -1,3 +1,4 @@
+import { useCollectOnOpen } from './Collection';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'motion/react';
@@ -14,6 +15,7 @@ interface ArtworkLightboxProps {
 }
 
 export function ArtworkLightbox({ artwork, artworks, onClose, onSelect }: ArtworkLightboxProps) {
+  useCollectOnOpen(artwork?.id);
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [isClosing, setIsClosing] = useState(false);
 

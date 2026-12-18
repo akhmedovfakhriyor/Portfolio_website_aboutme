@@ -1,8 +1,9 @@
+import { useState } from 'react';
 import { GameProject } from '../types';
 import { SmartImage } from './SmartImage';
 import { CollectibleCardFrame } from './CollectibleCardFrame';
-import { Maximize2, ArrowUpRight } from 'lucide-react';
-import { preloadGameAssets } from '../utils/assetPreloader';
+import { ArrowUpRight } from 'lucide-react';
+
 
 interface GameCardProps {
   key?: string;
@@ -13,6 +14,7 @@ interface GameCardProps {
 }
 
 export function GameCard({ game, index = 0, isOpen = false, onSelect }: GameCardProps) {
+  const [preview, setPreview] = useState(false);
   const rarityLabel =
     game.rarity === 'gold' ? 'GOLD FOIL' :
     game.rarity === 'diamond' ? 'DIAMOND SPEC' :
@@ -21,7 +23,7 @@ export function GameCard({ game, index = 0, isOpen = false, onSelect }: GameCard
     'SILVER CHROME';
 
   return (
-    <div onMouseEnter={() => preloadGameAssets(game)} className="h-full">
+    <div onMouseEnter={() => setPreview(!matchMedia("(prefers-reduced-motion: reduce)").matches)} onMouseLeave={() => setPreview(false)} className="h-full">
       <CollectibleCardFrame
         id={`game-${game.id}`}
         discipline="game"
@@ -40,7 +42,7 @@ export function GameCard({ game, index = 0, isOpen = false, onSelect }: GameCard
       >
       <div className="flex flex-col justify-between h-full bg-slate-900/40">
         {/* Media Preview Container */}
-        <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-slate-950 border-b theme-border">
+        <div className="relative aspect-video w-full overflow-hidden bg-slate-950 border-b theme-border">
           {/* Static Thumbnail */}
           <SmartImage
             src={game.thumbnail}
@@ -58,18 +60,9 @@ export function GameCard({ game, index = 0, isOpen = false, onSelect }: GameCard
             </span>
           </div>
 
-          {/* Center Hover Indicator */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/40 backdrop-blur-[2px]">
-            <div className="px-3 py-1.5 rounded-full bg-purple-600/90 text-white font-mono text-xs flex items-center gap-1.5 shadow-lg shadow-purple-600/40 border border-purple-400/30">
-              <Maximize2 className="w-3.5 h-3.5" />
-              <span>View project</span>
-            </div>
-          </div>
-
-          {/* Year stamp */}
-          <div className="absolute bottom-2.5 right-2.5 text-[10px] font-mono text-slate-300 bg-black/70 border border-white/10 px-2 py-0.5 rounded backdrop-blur-sm z-10">
-            {game.year}
-          </div>
+          {preview && !isOpen && (game.previewVideo
+            ? <video className="absolute inset-0 w-full h-full object-cover" src={game.previewVideo} muted autoPlay loop playsInline aria-hidden="true"/>
+            : <img className="absolute inset-0 w-full h-full object-cover" src={game.previewGif} alt=""/>)}
         </div>
 
         {/* Card Body */}

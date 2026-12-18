@@ -1,3 +1,4 @@
+import { useCollected } from './Collection';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion } from 'motion/react';
 import { Hexagon, Award, CheckCircle2 } from 'lucide-react';
@@ -39,6 +40,7 @@ export function CollectibleCardFrame({
   children,
   className = '',
 }: CollectibleCardFrameProps) {
+  const collected = useCollected(id.replace(/^(game|art)-/, ''));
   const cardRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number | null>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -276,6 +278,7 @@ export function CollectibleCardFrame({
       tabIndex={0}
       aria-label={title}
       onKeyDown={event => {
+        if (event.target !== event.currentTarget) return;
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
           handleClick();
@@ -444,6 +447,7 @@ export function CollectibleCardFrame({
               <span className="text-white/60 font-medium">#{seriesNumber}</span>
             </div>
             <div className="flex items-center gap-1.5">
+              {collected && <CheckCircle2 size={14} color="var(--gold)" aria-label="Collected"/>}
               <span className="text-white/60">{editionYear}</span>
             </div>
           </div>
@@ -466,7 +470,7 @@ export function CollectibleCardFrame({
 
           {/* Bottom Card Footer Stamp */}
           <div className="px-3 py-1 bg-black/60 border-t border-white/10 flex items-center justify-between text-[9px] font-mono text-white/50 shrink-0 z-20">
-            <span>COLLECTIBLE ARCHIVE SPEC</span>
+            <span>{discipline === 'art' ? 'ART COLLECTION' : 'GAME COLLECTION'}</span>
             <span className={`${(isHovered || isFlipped) ? badgeTextColor : 'text-white/60'} font-bold flex items-center gap-1 transition-colors duration-200`}>
               CLICK TO INSPECT <span className="text-[11px]">⟲</span>
             </span>

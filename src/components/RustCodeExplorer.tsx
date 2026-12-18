@@ -83,7 +83,7 @@ export function RustCodeExplorer() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold theme-badge mb-3">
               <Cpu className="w-3.5 h-3.5 text-orange-500" />
-              <span>03 / Systems & software</span>
+              <span>Systems & software</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight theme-text-primary">
               Systems engineering
