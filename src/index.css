@@ -202,10 +202,9 @@ button, a {cursor:pointer}
 .valley, .sky::after {
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 }
-.sky {position:fixed;inset:0;height:107lvh;pointer-events:none}
+.sky {position:fixed;inset:0;height:107lvh;pointer-events:none;overflow:clip}
 .valley {image-rendering:pixelated;opacity:calc(1 - .69 * var(--dusk,0))}
-/* The sky moves independently from the foreground. Slide a transparent
-   circular cutout across the sun so stars remain visible through the crescent. */
+/* The sun and crescent share a scroll position and switch beyond the viewport. */
 .celestial {
   --phase-pct:calc(100% * var(--phase,0));
   --light:color-mix(in srgb,#ffedbd,#d7eaff var(--phase-pct));
@@ -215,7 +214,7 @@ button, a {cursor:pointer}
   opacity:calc(.73 - .32 * var(--dusk,0));
 }
 .celestial::before {
-  content:'';position:absolute;inset:-195%;border-radius:50%;
+  content:'';position:absolute;inset:-195%;border-radius:50%;opacity:var(--glow,1);
   background:radial-gradient(closest-side,color-mix(in srgb,#ffda8e78,#93bcff48 var(--phase-pct)),transparent);
 }
 .celestial span {

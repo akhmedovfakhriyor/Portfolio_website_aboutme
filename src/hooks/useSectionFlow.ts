@@ -25,16 +25,24 @@ export function useSectionFlow() {
         sky.style.transform = 'translateY(' + -depth * 7 + 'vh)';
         const dusk = smooth(clamp(window.scrollY / height));
         sky.style.setProperty('--dusk', String(dusk));
-        const phase = reduced.matches ? 0 : dusk;
-        sky.style.setProperty('--phase', String(phase));
-
-        // Sweep through the upper sky, slowing down naturally at either horizon.
+        // Both halves travel left. Swap the disc only while it is offscreen.
+        const moon = travel >= .5;
+        const progress = travel * 2 - (moon ? 1 : 0);
         const mobile = window.innerWidth <= 800;
-        const arc = reduced.matches ? 0 : travel * 2 * Math.PI;
-        const x = mobile ? 50 + 36 * Math.cos(arc + .41) : 50 + 46.8 * Math.sin(arc * 1.12) * phase;
-        const y = mobile ? 17 + 14 * Math.sin(arc) ** 2 : 26 + 11 * Math.sin(arc * 2) * phase;
+        const margin = mobile ? 7 : 4;
+        const x = reduced.matches ? 50 : moon
+          ? 50 + (50 + margin) * (1 - progress)
+          : 50 - (50 + margin) * progress;
+        const distance = Math.abs(x - 50) / (50 + margin);
+        // A broad crown with a steeper descent at the edges of the screen.
+        const offset = (x - 50) / 50;
+        const drop = .6 * offset ** 2 + .4 * offset ** 4;
+        const apex = mobile ? top + 29 : Math.max(top + 50, window.innerHeight * .20);
+        const y = apex + window.innerHeight * (mobile ? .22 : .26) * drop;
+        sky.style.setProperty('--phase', moon ? '1' : '0');
         sky.style.setProperty('--orbit-x', x + '%');
-        sky.style.setProperty('--orbit-y', Math.max(y, 100 * (top + 43) / window.innerHeight + depth * 7) + 'vh');
+        sky.style.setProperty('--orbit-y', (y + depth * window.innerHeight * .07) + 'px');
+        sky.style.setProperty('--glow', String(1 - smooth(distance ** 6)));
         sky.style.setProperty('--reflection', String((1 - .72 * dusk) * clamp((38 - Math.abs(x - 50)) / 18)));
       }
       sections.forEach((section, i) => {
