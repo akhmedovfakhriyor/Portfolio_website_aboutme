@@ -25,8 +25,8 @@ export function GameSection() {
         )}</div>
       </div>
       <div className="game-shelf">
-        {GAME_PROJECTS.map((game, index) => (engine === 'All' || game.engine === engine) &&
-          <CollectibleCardFrame key={game.id} work={game} number={index + 1}
+        {GAME_PROJECTS.map(game => (engine === 'All' || game.engine === engine) &&
+          <CollectibleCardFrame key={game.id} work={game}
             open={selected === game} onOpen={() => setSelected(game)}/>
         )}
       </div>

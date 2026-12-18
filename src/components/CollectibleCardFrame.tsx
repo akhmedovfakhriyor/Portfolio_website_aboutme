@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Crown, Gem, MoonStar, Orbit, Pyramid } from 'lucide-react';
+import { ARTWORKS, GAME_PROJECTS } from '../data/portfolioData';
 import type { Artwork, GameProject } from '../types';
 import { useCollected } from './Collection';
 
@@ -29,16 +30,31 @@ function GamePreview({work, active}: {work: GameProject; active: boolean}) {
   </span>;
 }
 
+function serialFor(work: GameProject | Artwork) {
+  const index = 'thumbnail' in work ? GAME_PROJECTS.indexOf(work) : ARTWORKS.indexOf(work);
+  return String(index + 1).padStart(2, '0');
+}
+
+export function CardRibbon({work}: {work: GameProject | Artwork}) {
+  const rarity = work.rarity || 'silver';
+  const Emblem = emblems[rarity];
+  const collected = useCollected(work.id);
+  return <span className="card-ribbon">
+    <span>№ {serialFor(work)}</span>
+    {collected && <CheckCircle2 size={15} aria-label="Collected"/>}
+    <span className="rarity"><Emblem size={14}/> {rarity}</span>
+  </span>;
+}
+
 type CardProps = {
   featured?: string;
   onSelect?: () => void;
   work: GameProject | Artwork;
-  number: number;
   open: boolean;
   onOpen: () => void;
 };
 
-export function CollectibleCardFrame({work, number, open, onOpen, featured, onSelect}: CardProps) {
+export function CollectibleCardFrame({work, open, onOpen, featured, onSelect}: CardProps) {
   const game = 'thumbnail' in work;
   const kind = game ? 'game' : 'art';
   const collected = useCollected(work.id);
@@ -46,7 +62,7 @@ export function CollectibleCardFrame({work, number, open, onOpen, featured, onSe
   const [turning, setTurning] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
-  const serial = String(number).padStart(2, '0');
+  const serial = serialFor(work);
   const rarity = work.rarity || 'silver';
 
   const Emblem = emblems[rarity];
@@ -78,6 +94,7 @@ export function CollectibleCardFrame({work, number, open, onOpen, featured, onSe
   return <button
     id={(featured ? 'featured-' : 'collectible-card-') + kind + '-' + work.id}
     data-tier={rarity}
+    data-work={work.id}
     className={'specimen ' + (featured ? 'featured' : kind) + (open || turning ? ' turned' : '')}
     aria-label={(onSelect ? 'Show ' : 'Open ') + work.title + ', ' + rarity + (collected ? ', collected' : '')}
     onClick={inspect}
@@ -91,11 +108,7 @@ export function CollectibleCardFrame({work, number, open, onOpen, featured, onSe
         <img loading={featured ? 'eager' : 'lazy'} src={game ? work.thumbnail : work.imageUrl} alt=""/>
         {game && <GamePreview work={work} active={preview && !turning && !open && !onSelect}/>}
         <span className="foil" aria-hidden="true"/>
-        <span className="card-ribbon">
-          <span>№ {serial}</span>
-          {collected && <CheckCircle2 size={15} aria-label="Collected"/>}
-          <span className="rarity"><Emblem size={14}/> {rarity}</span>
-        </span>
+        <CardRibbon work={work}/>
         <span className="card-copy">
           <span className="card-meta">{game ? work.engine : work.category}{!featured && ' · ' + work.year}
             {!game && work.gallery && work.gallery.length > 1 && ' · ×' + work.gallery.length}

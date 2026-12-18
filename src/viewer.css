@@ -1,0 +1,77 @@
+/* The camp is a panorama. Keep the figure and fire above the caption. */
+.specimen:is([data-work="umbra-arm"],[data-work="art-generated-0"]) .card-front > img {
+  object-position:63% 50%;
+  height:80%;
+  mask-image:linear-gradient(black 81%,transparent);
+}
+.specimen[data-work="umbra-arm"].game .card-front > img {height:69%;object-position:77% 50%}
+.specimen[data-work="umbra-arm"] .preview img {object-position:64% center}
+.specimen:is([data-work="umbra-arm"],[data-work="art-generated-0"]) .card-front::before {
+  background:linear-gradient(0deg,#040a17 7%,#040a17b8 18%,transparent 38%,transparent 76%,#050d21b8)
+}
+.list [data-work="art-generated-0"] .card-front > img {height:calc(100% - 12px)}
+@media(min-width:571px){
+  .list [data-work="art-generated-0"] .card-front::before {background:linear-gradient(90deg,transparent 25%,var(--ink) 35%)}
+}
+@media(max-width:570px){
+  .list [data-work="art-generated-0"] .card-front > img {height:71%}
+  .list [data-work="art-generated-0"] .card-front::before {background:linear-gradient(0deg,#040a17 24%,transparent 52%,transparent 76%,#050d21b8)}
+}
+
+.card-view {
+
+  margin:auto;width:min(1120px,95vw);height:min(730px,90dvh);max-width:none;max-height:none;
+  padding:12px;overflow:hidden;color:var(--paper);border-radius:20px;
+  background:linear-gradient(var(--ink),var(--ink)) padding-box,var(--metal) border-box;
+  border:2px solid transparent;box-shadow:0 30px 100px #000b,0 0 45px var(--halo,transparent);
+  animation:unfold .34s ease-out;
+}
+.card-view::backdrop {background:#020817cc;backdrop-filter:blur(12px)}
+.card-view::after {content:'';position:absolute;inset:9px;border:1px solid var(--rim);border-radius:11px;pointer-events:none}
+@keyframes unfold {from {transform:perspective(1500px) rotateY(-32deg) scale(.88);opacity:0}}
+.viewer-layout {height:100%;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(345px,1fr);grid-template-rows:auto minmax(0,1fr)}
+.viewer-top,.viewer-top .card-ribbon,.viewer-nav,.viewer-links,.viewer-links a,.viewer-strip {display:flex;align-items:center;gap:10px}
+.viewer-top {grid-column:1/-1;padding:10px 14px 10px 21px;border-bottom:1px solid var(--line)}
+.viewer-top .card-ribbon {position:static;flex:1;letter-spacing:.12em;font-size:12px}
+.viewer-top .rarity {margin-left:8px;border-left:1px solid var(--line);padding-left:16px}
+.round-control,.viewer-strip button {display:grid;place-items:center;width:36px;height:36px;flex:none;border:1px solid var(--line);border-radius:50%;transition:.2s}
+.round-control svg {width:18px}
+.round-control:hover,.viewer-links a:hover,.viewer-strip button:is(:hover,[aria-pressed=true]) {border-color:var(--rim);color:var(--rim)}
+.viewer-media {display:grid;grid-template-rows:minmax(0,1fr) auto;background:#040918;border-radius:0 0 0 9px;min-height:0;min-width:0}
+.viewer-stage,.viewer-stage button,.viewer-stage img,.viewer-stage video {width:100%;height:100%;min-height:0;object-fit:contain;display:block}
+.viewer-stage button {cursor:zoom-in}
+.viewer-nav {padding:12px;justify-content:center}
+.viewer-strip {position:relative;overflow-x:auto;scrollbar-width:none;font:11px monospace;color:var(--rim)}
+.viewer-strip button {border-radius:7px;overflow:hidden;width:49px}
+.viewer-strip img {width:100%;height:100%;object-fit:cover}
+.viewer-copy {overflow-y:auto;padding:clamp(22px,3vw,42px);overscroll-behavior:contain;border-left:1px solid var(--line);color:var(--text-secondary);font-size:15px;line-height:1.7}
+.viewer-copy .card-meta,.viewer-copy h3 {font:11px/1.6 monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--rim)}
+.viewer-copy h2 {font:500 clamp(32px,3vw,44px)/1.12 var(--display);letter-spacing:-.04em;color:var(--paper);margin:12px 0 20px}
+.viewer-copy h3 {margin:24px 0 5px}
+.viewer-links {margin-top:20px;flex-wrap:wrap}
+.viewer-links a {border-radius:30px;border:1px solid var(--line);font-size:13px;font-weight:600;padding:8px 14px}
+.viewer-copy details {border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.viewer-copy summary {cursor:pointer;color:var(--rim);font-weight:600}
+.viewer-copy details p,.viewer-copy li {margin-top:12px}
+.viewer-copy ul {padding-left:18px;list-style:disc}
+.viewer-copy li::marker {color:var(--rim)}
+.card-view.enlarged {width:98vw;height:97dvh}
+.enlarged .viewer-layout {grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr)}
+.enlarged .viewer-stage button {cursor:zoom-out}
+@media(max-width:780px){
+  .card-view {width:96vw;height:94dvh;padding:10px}
+  .card-view::after {inset:7px}
+  .viewer-layout {grid-template-columns:100%;grid-template-rows:auto minmax(0,43%) minmax(0,1fr)}
+  .viewer-copy {font-size:14px;border:0;border-top:1px solid var(--line);padding:18px}
+  .viewer-copy h2 {font-size:30px;margin:6px 0 12px}
+  .viewer-top {padding:8px;gap:5px}
+  .viewer-top .card-ribbon {font-size:10px;letter-spacing:.04em;gap:5px}
+  .viewer-top .rarity {padding-left:7px;margin-left:2px}
+  .viewer-nav {padding:6px;gap:6px}
+  .viewer-strip {gap:5px}
+  .viewer-strip button {width:38px;height:30px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .viewer-layout {grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)}
+  .viewer-top,.viewer-nav {padding:5px}
+}

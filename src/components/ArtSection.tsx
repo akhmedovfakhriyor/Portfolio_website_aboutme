@@ -37,7 +37,7 @@ export function ArtSection() {
       </div>
       <div className={list ? 'art-shelf list' : 'art-shelf'}>
         {works.map(art => <CollectibleCardFrame key={art.id} work={art}
-          number={ARTWORKS.indexOf(art)+1} open={art === selected} onOpen={() => setSelected(art)}/>)}
+          open={art === selected} onOpen={() => setSelected(art)}/>)}
       </div>
     </div>
     <ArtworkLightbox artwork={selected} artworks={works} onClose={() => setSelected(null)} onSelect={setSelected}/>

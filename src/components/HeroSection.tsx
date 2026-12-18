@@ -23,10 +23,9 @@ function FeaturedDeck() {
         {picks.map(({work,name}, i) => {
           const position = (i - current + picks.length) % picks.length;
           const isGame = 'thumbnail' in work;
-          const number = (isGame ? GAME_PROJECTS.indexOf(work) : ARTWORKS.indexOf(work)) + 1;
           return <div className={'folio-card position-' + position} key={work.id}>
             <CollectibleCardFrame
-              work={work} number={number} featured={name}
+              work={work} featured={name}
               open={game === work || art === work}
               onSelect={position ? () => setCurrent(i) : undefined}
               onOpen={() => isGame ? setGame(work) : setArt(work)}

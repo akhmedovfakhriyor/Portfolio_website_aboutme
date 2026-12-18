@@ -28,20 +28,24 @@
   --halo:#ffba4115;
   --metal:linear-gradient(125deg,#b5751d,#fff1bf 18%,#cb8d28 31%,#ffe18a 42%,#986822 61%,#fff2a8 82%,#b07522);
 }
-[data-tier=gold] .card-front::after {border:3px double #ffdf94c9}
-/* Gold catches light only on the double rim, never across the artwork. */
+[data-tier=gold] :is(.card-front,.card-view)::after {border:3px double #ffdf94c9}
+/* Warm satin sheen with one narrow glint, without a bright center. */
 [data-tier=gold] .foil {
-  inset:12px;border-radius:7px;padding:3px;
-  background:radial-gradient(ellipse at var(--light-x) var(--light-y),#ffe5a499,transparent 50%);
-  mask:linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);
-  mask-composite:exclude;
+  --beam:calc(var(--light-x) * .74 + var(--light-y) * .26);
+  background:linear-gradient(118deg,
+    transparent calc(var(--beam) - 27%),
+    #ffb74812 calc(var(--beam) - 11%),
+    #ffd47a29 var(--beam),
+    #fff1af37 calc(var(--beam) + 2%),
+    #ffe5ad12 calc(var(--beam) + 8%),
+    transparent calc(var(--beam) + 22%));
 }
 [data-tier=diamond] {
   --rim:#adf5ff;
   --halo:#60dbff21;
   --metal:repeating-conic-gradient(from 23deg,#277699 0deg 12deg,#97edf8 12deg 22deg,#fff 22deg 27deg,#55c2ed 27deg 36deg);
 }
-[data-tier=diamond] .card-front::after {
+[data-tier=diamond] :is(.card-front,.card-view)::after {
   background:linear-gradient(135deg,#d1fbff 0 9px,transparent 10px) top left,
     linear-gradient(-45deg,#d1fbff 0 9px,transparent 10px) bottom right;
 }
@@ -54,7 +58,7 @@
   --halo:#a472ff33;
   --metal:linear-gradient(150deg,#755abf,#eedcff 22%,#976de5 45%,#69459c 60%,#eab7ff 82%,#9572dd);
 }
-[data-tier=epic] .card-front::after {border-color:#dfc3ffb5;box-shadow:inset 0 0 24px #815ae749}
+[data-tier=epic] :is(.card-front,.card-view)::after {border-color:#dfc3ffb5;box-shadow:inset 0 0 24px #815ae749}
 [data-tier=epic] .foil {
   background:radial-gradient(circle,#fff 1px,transparent 1.6px) 4px 2px/31px 37px,
     radial-gradient(circle,#f3caff 1px,transparent 2px) 0 2px/51px 67px,
@@ -66,7 +70,7 @@
   --halo:#e794db38;
   --metal:conic-gradient(from 30deg,#ffc5f3,#9ad9ff,#b2ffdc,#ffec99,#fc9bc8,#aa93ff,#8fefff,#ffc5f3);
 }
-[data-tier=prismatic] .card-front::after {
+[data-tier=prismatic] :is(.card-front,.card-view)::after {
   border:1px solid transparent;background:var(--metal) border-box;
   mask:linear-gradient(black 0 0) padding-box,linear-gradient(black 0 0);
   mask-composite:exclude;
@@ -98,7 +102,6 @@
 }
 @media(max-width:570px){
   .art .foil {inset:3px}
-  .art[data-tier=gold] .foil {inset:7px}
   .art .card-ribbon svg {width:10px}
   .art .card-ribbon {gap:2px}
   .art .card-front::after {inset:7px}
