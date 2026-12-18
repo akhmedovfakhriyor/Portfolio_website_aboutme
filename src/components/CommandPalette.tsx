@@ -164,7 +164,7 @@ export function CommandPalette({ colorMode, onToggleColorMode, onOpenResume }: C
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
         transition={{ duration: 0.2 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl bg-[#0d1117] border border-slate-700/80 rounded-xl shadow-2xl overflow-hidden font-mono flex flex-col h-[500px]"
+        className="w-full max-w-2xl bg-[#0d1117] border border-slate-700/80 rounded-xl shadow-2xl overflow-hidden font-mono flex flex-col h-[500px] max-h-[88dvh]"
       >
         {/* Terminal Header */}
         <div className="flex items-center justify-between px-4 py-3 bg-[#161b22] border-b border-slate-700/80 shrink-0">
@@ -173,7 +173,7 @@ export function CommandPalette({ colorMode, onToggleColorMode, onOpenResume }: C
             <span className="text-sm text-slate-300 font-bold tracking-wider">FAKHRIYOR_TERMINAL</span>
           </div>
           <div className="flex gap-2">
-            <button onClick={() => setIsOpen(false)} className="p-1 hover:bg-slate-700 rounded-md text-slate-400 transition-colors">
+            <button aria-label="Close terminal" onClick={() => setIsOpen(false)} className="p-1 hover:bg-slate-700 rounded-md text-slate-400 transition-colors">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -185,8 +185,8 @@ export function CommandPalette({ colorMode, onToggleColorMode, onOpenResume }: C
             <div key={item.id} className="space-y-1">
               {item.command && (
                 <div className="flex items-center gap-2 text-slate-300">
-                  <span className="text-emerald-400 font-bold">visitor@fakhriyor:~$</span>
-                  <span>{item.command}</span>
+                  <span className="text-emerald-400 font-bold"><span className="hidden sm:inline">visitor@fakhriyor:</span>~$</span>
+                  <span className="min-w-0 wrap-anywhere">{item.command}</span>
                 </div>
               )}
               {item.response && (
@@ -200,9 +200,10 @@ export function CommandPalette({ colorMode, onToggleColorMode, onOpenResume }: C
 
         {/* Terminal Input */}
         <div className="p-4 bg-[#161b22] border-t border-slate-700/80 shrink-0 flex items-center gap-2">
-          <span className="text-emerald-400 font-bold text-sm">visitor@fakhriyor:~$</span>
-          <form onSubmit={handleSubmit} className="flex-1">
+          <span className="text-emerald-400 font-bold text-sm"><span className="hidden sm:inline">visitor@fakhriyor:</span>~$</span>
+          <form onSubmit={handleSubmit} className="flex-1 min-w-0">
             <input
+              aria-label="Terminal command"
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}

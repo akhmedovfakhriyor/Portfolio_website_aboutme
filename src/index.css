@@ -221,7 +221,7 @@ button, a {cursor:pointer}
   display:block;width:100%;height:100%;background:var(--light);border-radius:50%;
   mask-image:radial-gradient(circle calc(var(--diameter) * .51) at calc(162% - 91% * var(--phase,0)) 32%,transparent 97%,black 100%);
 }
-@media(max-width:800px){
+@media(max-width:800px), (max-width:1024px) and (orientation:portrait){
   .celestial {--diameter:clamp(36px,7vw,48px)}
 }
 .lake-glint {
@@ -236,7 +236,7 @@ button, a {cursor:pointer}
 .intro-copy {text-shadow:0 2px 18px #05091e}
 .intro-copy p,.intro-copy .profiles {color:#e1e6f2}
 #app-root {background:radial-gradient(ellipse at 85% 30%,#192745,transparent 55%),#080f20;background-attachment:fixed}
-@media(max-width:800px) {
+@media(max-width:800px), (max-width:1024px) and (orientation:portrait) {
   .sky::after {background:linear-gradient(to top,#080f20,transparent 17%,#07122cd4 54%,#07112b44),linear-gradient(90deg,#080f2066,transparent)}
 }
 
@@ -288,10 +288,17 @@ main > section:not(#hero) {
 @media(max-width:800px){
   .nav-inner {height:64px}
   .nav-inner nav {display:none}
-  .nav-inner nav.expanded {display:grid;position:absolute;inset:64px 0 auto;gap:0;background:#0b1429;padding:16px 6%;border-bottom:1px solid var(--line)}
+  .nav-inner nav.expanded {display:grid;position:absolute;inset:64px 0 auto;gap:0;background:#0b1429;padding:16px 6%;border-bottom:1px solid var(--line);
+    max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}
   .menu-btn {display:block;margin-left:20px}
   .resume-link {margin-left:auto;padding:7px 14px}
   #hero {padding-top:64px}
+  main > section:not(#hero) {padding:48px 0}
+}
+@media(max-width:800px) and (max-height:420px){
+  .nav-inner nav.expanded {grid-template-columns:repeat(2,minmax(0,1fr));padding-block:8px}
+}
+@media(max-width:800px), (max-width:1024px) and (orientation:portrait){
   .intro {grid-template-columns:1fr;padding:54px 0;gap:52px;max-width:540px}
   .intro h1 {font-size:min(16vw,90px)}
   .intro p {width:100%}
@@ -301,7 +308,6 @@ main > section:not(#hero) {
   .profiles span {padding-left:12px}
   .showcase {width:100%}
   .deck-nav {margin-top:10cqw}
-  main > section:not(#hero) {padding:48px 0}
 }
 @media(prefers-reduced-motion:reduce){
   *, *::before, *::after {animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}

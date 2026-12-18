@@ -9,6 +9,7 @@ export function useSectionFlow() {
     const sky = document.querySelector<HTMLElement>('.sky');
     const nav = document.getElementById('main-navbar');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const stacked = matchMedia('(max-width:800px), (max-width:1024px) and (orientation:portrait)');
     let frame = 0;
 
     function update() {
@@ -28,7 +29,7 @@ export function useSectionFlow() {
         // Both halves travel left. Swap the disc only while it is offscreen.
         const moon = travel >= .5;
         const progress = travel * 2 - (moon ? 1 : 0);
-        const mobile = window.innerWidth <= 800;
+        const mobile = stacked.matches;
         const margin = mobile ? 7 : 4;
         const x = reduced.matches ? 50 : moon
           ? 50 + (50 + margin) * (1 - progress)

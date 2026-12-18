@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { SectionId } from '../types';
 
@@ -15,6 +15,13 @@ interface NavbarProps {
 
 export function Navbar({activeSection, onNavigate, onOpenResume}: NavbarProps) {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const compact = window.matchMedia('(max-width:800px)');
+    const close = () => setOpen(false);
+    compact.addEventListener('change', close);
+    return () => compact.removeEventListener('change', close);
+  }, []);
+
   function go(id: SectionId) {
     setOpen(false);
     onNavigate(id);
