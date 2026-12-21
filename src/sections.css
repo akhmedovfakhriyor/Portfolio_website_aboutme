@@ -130,7 +130,6 @@ main > section:not(#hero) > .wrap::before {
   .game .card-copy strong {font-size:22px}
   .game .card-copy {left:21px;right:21px;bottom:22px}
   .game .card-summary {margin-right:12px}
-  .art-shelf:not(.list) .art {aspect-ratio:.65}
 }
 @media(max-width:767px){
   #contact .channel {padding-block:12px}
@@ -142,4 +141,62 @@ main > section:not(#hero) > .wrap::before {
   #portfolio-footer .gap-6 {gap:12px 18px}
   #portfolio-footer .mb-6 {margin-bottom:16px}
   #portfolio-footer .pt-8 {padding-top:16px}
+}
+
+/* Artwork determines the height. Keep the collectible edge around the
+   entire print, including the caption, without covering the drawing. */
+.masonry {
+  grid-auto-rows:1px;
+  align-items:start;
+  gap:0 clamp(12px,1.45vw,22px);
+}
+.masonry .art {aspect-ratio:auto;container-type:inline-size}
+.masonry .card-rotor,.masonry .card-front {position:relative}
+.masonry .card-front {padding:5px}
+.masonry .art .card-front > img,
+.masonry .card-front .preview img {
+  display:block;position:static;width:100%;height:auto;
+  border-radius:10px 10px 0 0;mask-image:none
+}
+.masonry .card-front .preview {inset:5px}
+.masonry .art .card-front::before {
+  inset:5px;width:auto;height:auto;
+  background:linear-gradient(#040a17e6,transparent min(27cqw,78px))
+}
+.masonry .card-front::after {inset:10px}
+.masonry .card-ribbon {inset:19px 20px auto;font-size:clamp(9px,3.7cqw,11px);gap:6px}
+.masonry .card-copy {
+  position:relative;inset:auto;padding:14px 16px 18px;
+  background:linear-gradient(110deg,#101e36,#091327);border-radius:0 0 10px 10px
+}
+.masonry .card-meta {display:block;font-size:clamp(9px,3.45cqw,11px);letter-spacing:.065em}
+.masonry .card-copy strong {
+  font-size:clamp(17px,8.3cqw,28px);line-height:1.14;
+  margin:6px 19px 0 0;text-wrap:pretty;overflow-wrap:anywhere
+}
+.masonry .card-copy svg {right:14px;bottom:20px;width:16px;color:var(--rim)}
+@container (width < 225px) {
+  .masonry .card-front {padding:3px}
+  .masonry .card-front .preview,.masonry .art .card-front::before {inset:3px}
+  .masonry .card-front::after {inset:6px}
+  .masonry .card-ribbon {inset:11px 11px auto;letter-spacing:0;gap:2px}
+  .masonry [data-tier=diamond] .card-ribbon {padding-left:5px}
+  .masonry .rarity {gap:2px}
+  .masonry .card-ribbon svg {width:10px}
+  .masonry .card-copy {padding:9px 9px 12px}
+  .masonry .card-copy strong {margin:0;font-size:clamp(14px,9.6cqw,19px)}
+  .masonry .card-copy svg,.masonry .card-meta {display:none}
+}
+
+#art .section-head {display:grid;grid-template-columns:1fr auto auto;gap:18px}
+.art-views button {width:40px;padding:0}
+@media(max-width:960px){
+  #art .section-head {grid-template-columns:1fr auto;column-gap:6px}
+  .art-views {grid-area:1 / 2}
+  .art-filters {grid-column:1 / -1}
+}
+@media(max-width:400px){
+  #art h2 {font-size:11.5vw}
+  .art-filters {gap:4px}
+  .art-filters button {font-size:clamp(11px,3.1vw,12px);padding:0 1.9vw}
 }

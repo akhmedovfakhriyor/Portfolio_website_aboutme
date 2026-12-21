@@ -43,6 +43,7 @@ export interface Artwork {
   dimensions?: string;
   description: string;
   imageUrl: string;
+  coverSize?: [number, number];
   gallery?: string[];
   model3d?: boolean;
   colorPalette?: string[];

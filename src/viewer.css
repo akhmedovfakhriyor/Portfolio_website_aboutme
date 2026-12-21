@@ -1,12 +1,12 @@
 /* The camp is a panorama. Keep the figure and fire above the caption. */
-.specimen:is([data-work="umbra-arm"],[data-work="art-generated-0"]) .card-front > img {
+:where(:not(.masonry)) > .specimen:is([data-work="umbra-arm"],[data-work="art-generated-0"]) .card-front > img {
   object-position:63% 50%;
   height:80%;
   mask-image:linear-gradient(black 81%,transparent);
 }
 .specimen[data-work="umbra-arm"].game .card-front > img {height:69%;object-position:77% 50%}
 .specimen[data-work="umbra-arm"] .preview img {object-position:64% center}
-.specimen:is([data-work="umbra-arm"],[data-work="art-generated-0"]) .card-front::before {
+:where(:not(.masonry)) > .specimen:is([data-work="umbra-arm"],[data-work="art-generated-0"]) .card-front::before {
   background:linear-gradient(0deg,#040a17 7%,#040a17b8 18%,transparent 38%,transparent 76%,#050d21b8)
 }
 .list [data-work="art-generated-0"] .card-front > img {height:calc(100% - 12px)}

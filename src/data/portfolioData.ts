@@ -432,6 +432,7 @@ export const ARTWORKS: Artwork[] = [
     ],
     description: '3D geometry and shader study created in Blender.',
     imageUrl: '/assets/media/Art Gallery/3D Models/Donut rendered4.webp',
+    coverSize: [1920, 1080],
     featured: true
   },
   {
@@ -445,6 +446,7 @@ export const ARTWORKS: Artwork[] = [
     ],
     description: 'Dark fantasy concept art and thematic mood pieces for the Umbra project.',
     imageUrl: '/assets/media/Art Gallery/Digital Art/{11D1195D-4D77-40E0-A8E7-D93C0D3EF592}.png',
+    coverSize: [1982, 704],
     gallery: [
       '/assets/media/Art Gallery/Digital Art/{11D1195D-4D77-40E0-A8E7-D93C0D3EF592}.png',
       '/assets/media/Art Gallery/Digital Art/{148FDED4-7DA1-450F-9C21-7DFA7E84606C}.png'
@@ -463,6 +465,7 @@ export const ARTWORKS: Artwork[] = [
     ],
     description: 'A collection of expressive free-hand sketches, fabric drapery studies, and traditional character illustrations.',
     imageUrl: '/assets/media/Art Gallery/Traditional Art/sad woman.webp',
+    coverSize: [1440, 1794],
     gallery: [
       '/assets/media/Art Gallery/Traditional Art/sad woman.webp',
       '/assets/media/Art Gallery/Traditional Art/woman looking up.webp',
@@ -483,6 +486,7 @@ export const ARTWORKS: Artwork[] = [
     ],
     description: 'Portrait studies capturing deep and introspective expressions.',
     imageUrl: '/assets/media/Art Gallery/Traditional Art/woman in a cap.webp',
+    coverSize: [2160, 2160],
     gallery: [
       '/assets/media/Art Gallery/Traditional Art/woman in a cap.webp',
       '/assets/media/Art Gallery/Traditional Art/woman looking away.webp'
@@ -501,6 +505,7 @@ export const ARTWORKS: Artwork[] = [
     ],
     description: 'A dedicated group of portrait and concept sketches emphasizing advanced pencil shading, directional contrast, and form.',
     imageUrl: '/assets/media/Art Gallery/Traditional Art/woman in a hood.webp',
+    coverSize: [1943, 1943],
     gallery: [
       '/assets/media/Art Gallery/Traditional Art/woman in a hood.webp',
       '/assets/media/Art Gallery/Traditional Art/magic.webp',
@@ -519,6 +524,7 @@ export const ARTWORKS: Artwork[] = [
     ],
     description: 'Character portrait and anatomy study.',
     imageUrl: '/assets/media/Art Gallery/Traditional Art/oriana.webp',
+    coverSize: [2160, 2160],
     featured: false
   },
   {
@@ -532,6 +538,7 @@ export const ARTWORKS: Artwork[] = [
     ],
     description: 'Emotional portrait study exploring deep contrast.',
     imageUrl: '/assets/media/Art Gallery/Traditional Art/despair.webp',
+    coverSize: [1440, 1766],
     featured: false
   },
   {
@@ -545,6 +552,7 @@ export const ARTWORKS: Artwork[] = [
     ],
     description: 'Candid portrait capture with delicate pencil shading.',
     imageUrl: '/assets/media/Art Gallery/Traditional Art/woman in headphones.webp',
+    coverSize: [1440, 1800],
     featured: false
   },
   {
@@ -558,6 +566,7 @@ export const ARTWORKS: Artwork[] = [
     ],
     description: 'Character sketch and expressive line work.',
     imageUrl: '/assets/media/Art Gallery/Traditional Art/isha.webp',
+    coverSize: [1440, 1799],
     featured: false
   },
   {
@@ -571,6 +580,7 @@ export const ARTWORKS: Artwork[] = [
     ],
     description: 'Stylized character illustration.',
     imageUrl: '/assets/media/Art Gallery/Traditional Art/jinx.webp',
+    coverSize: [1620, 2160],
     featured: false
   },
   {
@@ -584,6 +594,7 @@ export const ARTWORKS: Artwork[] = [
     ],
     description: 'A collection of anatomical hand studies exploring different poses and lighting.',
     imageUrl: '/assets/media/Art Gallery/Traditional Art/hands 2.webp',
+    coverSize: [2099, 2160],
     gallery: [
       '/assets/media/Art Gallery/Traditional Art/hands 2.webp',
       '/assets/media/Art Gallery/Traditional Art/hands 1.webp',
@@ -603,6 +614,7 @@ export const ARTWORKS: Artwork[] = [
     ],
     description: 'Initial concept exploration and dynamic poses for the Umbra project.',
     imageUrl: '/assets/media/Art Gallery/Digital Art/umbra sketches 1.webp',
+    coverSize: [599, 577],
     gallery: [
       '/assets/media/Art Gallery/Digital Art/umbra sketches 1.webp',
       '/assets/media/Art Gallery/Digital Art/umbra sketches 2.webp',
@@ -623,6 +635,7 @@ export const ARTWORKS: Artwork[] = [
     ],
     description: 'Environment and mood concept design for SandScappers.',
     imageUrl: '/assets/media/Art Gallery/Digital Art/Screenshot 2023-09-11 175237-Photoroom.webp',
+    coverSize: [1428, 907],
     featured: false
   },
   {
@@ -637,6 +650,7 @@ export const ARTWORKS: Artwork[] = [
     ],
     description: 'Atmospheric 2D environment study showcasing rain-slicked platforms, dynamic pixel lighting, and volumetric mist.',
     imageUrl: '/assets/media/game-2-camera/{0DEDFE0A-F61C-42C8-AFB2-A2C33E6CC57C}.webp',
+    coverSize: [626, 495],
     featured: false
   },
   {
@@ -651,6 +665,7 @@ export const ARTWORKS: Artwork[] = [
     ],
     description: 'A collection of animated sprites and short visual loops.',
     imageUrl: '/assets/media/Art Gallery/Digital Art/Voda_GIF.webp',
+    coverSize: [864, 864],
     gallery: [
       '/assets/media/Art Gallery/Digital Art/Voda_GIF.webp',
       '/assets/media/game-3-umbra/UmbraRun_GIF.webp',

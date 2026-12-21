@@ -35,6 +35,7 @@ export function CollectibleCardFrame({work, open, onOpen, featured, onSelect}: C
   const game = 'thumbnail' in work;
   const cover = game ? work.thumbnail : stillFrame(work.imageUrl);
   const clip = game ? work.previewVideo ?? work.previewGif : cover !== work.imageUrl ? work.imageUrl : undefined;
+  const size = !game && !featured ? work.coverSize : undefined;
   const kind = game ? 'game' : 'art';
   const collected = useCollected(work.id);
   const [preview, setPreview] = useState(false);
@@ -84,7 +85,7 @@ export function CollectibleCardFrame({work, open, onOpen, featured, onSelect}: C
   >
     <span className="card-rotor">
       <span className="card-front">
-        <img loading={featured ? 'eager' : 'lazy'} src={cover} alt=""/>
+        <img loading={featured ? 'eager' : 'lazy'} src={cover} width={size?.[0]} height={size?.[1]} alt=""/>
         {clip && <MediaPreview src={clip} video={game && !!work.previewVideo} active={preview && !turning && !open && !onSelect}/>}
         <span className="foil" aria-hidden="true"/>
         <CardRibbon work={work}/>
